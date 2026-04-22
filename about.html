@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>MadaWork — Annonces du marché (1/2)</title>
+  <meta name="description" content="Accès réservé aux profils Madawork : annonces recruteurs freelance, assistant virtuel, télésecrétariat, téléopération."/>
+  <meta name="theme-color" content="#1f4fd8"/>
+
+  <style>
+    :root{
+      --blue:#1f4fd8; --sky:#49c6ff; --red:#ff2d55;
+      --bg:#f5f7ff; --card:rgba(255,255,255,.92);
+      --text:#0b1220; --muted:rgba(11,18,32,.72);
+      --stroke:rgba(15,23,42,.12); --shadow:0 18px 70px rgba(0,0,0,.12);
+      --radius:24px;
+    }
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    body{
+      margin:0;color:var(--text);
+      background:
+        radial-gradient(900px 560px at 10% 0%, rgba(31,79,216,.13), transparent 60%),
+        radial-gradient(900px 560px at 90% 18%, rgba(255,45,85,.10), transparent 60%),
+        var(--bg);
+    }
+    a{color:inherit}
+    .wrap{max-width:1180px;margin:0 auto;padding:16px 14px 56px}
+
+    header{
+      display:flex;gap:12px;align-items:center;justify-content:space-between;
+      padding:14px;border:1px solid var(--stroke);border-radius:var(--radius);
+      background:rgba(255,255,255,.82);backdrop-filter:blur(10px);box-shadow:var(--shadow);
+      position:sticky;top:10px;z-index:50;
+    }
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .logo{
+      width:46px;height:46px;border-radius:16px;
+      background:linear-gradient(135deg,var(--blue),var(--sky),var(--red));
+      display:grid;place-items:center;color:#fff;font-weight:1000;letter-spacing:.6px;
+      flex:0 0 auto;
+    }
+    .brand h1{margin:0;font-size:15px;line-height:1.2}
+    .brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+    .right{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+    .chip{
+      font-size:12px;color:var(--muted);
+      border:1px solid var(--stroke);border-radius:999px;
+      padding:8px 10px;background:rgba(255,255,255,.9);
+    }
+    .cta{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:10px 14px;border-radius:999px;border:0;
+      background:linear-gradient(135deg,var(--blue),var(--sky));
+      color:#fff;font-weight:1000;text-decoration:none;
+      box-shadow:0 12px 26px rgba(31,79,216,.25);
+      white-space:nowrap;
+    }
+    .cta.secondary{
+      background:#fff;color:var(--text);
+      border:1px solid var(--stroke);
+      box-shadow:none;
+    }
+
+    .hero{
+      margin-top:14px;
+      padding:18px 16px;
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.76);
+      box-shadow:var(--shadow);
+    }
+    .hero h2{margin:0 0 8px;font-size:18px}
+    .hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+    .alertTop{
+      margin-top:12px;
+      border-radius:18px;
+      padding:12px 12px;
+      border:1px dashed rgba(255,45,85,.35);
+      background:rgba(255,255,255,.78);
+      font-size:12.5px;
+      line-height:1.55;
+      color:var(--muted);
+    }
+    .alertTop strong{color:var(--text)}
+
+    /* Toolbar FILTER */
+    .toolbar{
+      margin-top:12px;
+      padding:14px;
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.86);
+      box-shadow:var(--shadow);
+      display:grid;
+      grid-template-columns: 1.6fr .7fr .7fr auto;
+      gap:10px;
+      align-items:center;
+    }
+    .search{
+      display:flex;align-items:center;gap:10px;
+      border:1px solid var(--stroke);
+      border-radius:999px;
+      padding:10px 12px;
+      background:rgba(255,255,255,.95);
+    }
+    .search input{
+      border:0;outline:0;background:transparent;width:100%;
+      font-size:14px;
+    }
+    select{
+      width:100%;
+      border:1px solid var(--stroke);
+      border-radius:999px;
+      padding:10px 12px;
+      background:rgba(255,255,255,.95);
+      font-weight:900;
+      outline:none;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      padding:10px 12px;border-radius:999px;border:1px solid var(--stroke);
+      background:#fff;text-decoration:none;font-weight:1000;font-size:13px;cursor:pointer;
+      white-space:nowrap;
+    }
+    .btn.primary{
+      border:0;color:#fff;
+      background:linear-gradient(135deg,var(--red),#ff7aa2);
+      box-shadow:0 12px 28px rgba(255,45,85,.22);
+    }
+
+    .countRow{
+      margin-top:10px;
+      display:flex;align-items:center;justify-content:space-between;
+      gap:10px;flex-wrap:wrap;
+      color:var(--muted);font-size:12px;
+    }
+
+    /* Cards */
+    .grid{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:12px;
+    }
+    .card{
+      grid-column:span 6;
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      background:var(--card);
+      box-shadow:0 10px 26px rgba(0,0,0,.08);
+      padding:14px 14px 12px;
+      position:relative;
+      overflow:hidden;
+    }
+    .badge{
+      position:absolute;top:12px;right:12px;
+      font-size:11px;font-weight:1000;
+      padding:7px 10px;border-radius:999px;
+      background:rgba(31,79,216,.10);
+      color:var(--blue);
+      border:1px solid rgba(31,79,216,.22);
+    }
+    .ref{
+      display:inline-flex;gap:8px;align-items:center;
+      font-size:12px;color:var(--muted);font-weight:1000;
+      margin-bottom:8px;
+    }
+    .ref code{
+      font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background:rgba(31,79,216,.08);
+      border:1px solid rgba(31,79,216,.18);
+      padding:4px 8px;border-radius:999px;color:var(--blue);
+    }
+    .title{margin:0 0 8px;font-size:15px;line-height:1.25;padding-right:120px}
+    .meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+    .tag{font-size:12px;color:var(--muted);padding:7px 10px;border-radius:999px;border:1px solid var(--stroke);background:rgba(255,255,255,.85)}
+    .label{font-weight:1000;font-size:12px}
+    .txt{margin:5px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+    .lockedBox{
+      margin-top:12px;
+      padding:12px;
+      border-radius:16px;
+      border:1px dashed rgba(31,79,216,.28);
+      background:rgba(255,255,255,.78);
+    }
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    .navBottom{
+      margin-top:14px;
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      padding:14px;border:1px solid var(--stroke);border-radius:var(--radius);
+      background:rgba(255,255,255,.72);box-shadow:var(--shadow);
+    }
+    footer{margin-top:16px;color:var(--muted);font-size:12px;text-align:center}
+
+    @media(max-width:980px){
+      header{flex-direction:column;align-items:stretch}
+      .right{justify-content:space-between}
+      .toolbar{grid-template-columns:1fr;gap:10px}
+      .card{grid-column:span 12}
+      .title{padding-right:0}
+      .badge{position:static;display:inline-flex;margin-bottom:10px}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="brand">
+        <div class="logo">MW</div>
+        <div style="min-width:0">
+          <h1>Madawork — annonces du marché</h1>
+          <p>Page 1/2 • 20 annonces • Filtre intelligent + référence + accès réservé</p>
+        </div>
+      </div>
+      <div class="right">
+        <span class="chip">Accès réservé</span>
+        <a class="cta secondary" href="https://madawork.com" target="_blank" rel="noopener">Accueil</a>
+        <a class="cta" href="#grid">Voir annonces</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h2>Accès réservé aux profils Madawork</h2>
+      <p>Les coordonnées sont protégées afin de limiter les abus et le harcèlement.</p>
+      <div class="alertTop">
+        <strong>Accès réservé aux profils Madawork</strong> pour éviter les abus et le harcèlement.
+        <br/>Créez votre profil pour débloquer les contacts des annonces.
+      </div>
+    </section>
+
+    <!-- FILTER TOOLBAR -->
+    <section class="toolbar" aria-label="Filtre annonces">
+      <div class="search">
+        🔎
+        <input id="q" type="search" placeholder="Rechercher par mot-clé : ex. télésecrétariat, VA, remote, RDV, MW-REC-0007…" />
+      </div>
+
+      <select id="type">
+        <option value="">Tous types</option>
+        <option value="assistant virtuel">Assistant virtuel</option>
+        <option value="télésecrétariat">Télésecrétariat</option>
+        <option value="téléopération">Téléopération</option>
+        <option value="recrutement">Recrutement</option>
+        <option value="remote">Remote</option>
+        <option value="bpo">BPO</option>
+      </select>
+
+      <select id="pays">
+        <option value="">Tous pays</option>
+        <option value="france">France</option>
+        <option value="europe">Europe</option>
+      </select>
+
+      <button id="reset" class="btn">Réinitialiser</button>
+    </section>
+
+    <div class="countRow">
+      <span id="count">0 annonce(s)</span>
+      <span>Astuce : cliquez sur “Copier la référence” puis demandez-moi les coordonnées par référence.</span>
+    </div>
+
+    <main class="grid" id="grid"></main>
+
+    <div class="navBottom">
+      <span class="chip">Page 1 / 2</span>
+      <a class="cta" href="annoncemarche-2.html">Suivant →</a>
+    </div>
+
+    <footer>© Madawork — annoncemarche-1.html</footer>
+  </div>
+
+  <script>
+    const ADS = [
+      { id: 1, ref: "MW-REC-0001", title: "VAV — VotreAssistantVirtuel | Recrutement Assistantes Virtuelles (France)", tags: ["Recrutement","Télétravail","Assistante virtuelle"], missions: "Agence d’assistanat virtuel : recrutement / candidature assistantes virtuelles pour missions à distance.", email: "recrutement@votreassistantvirtuel.com", phone: "", source: "https://votreassistantvirtuel.com/contact" },
+      { id: 2, ref: "MW-REC-0002", title: "Dasmind — Emplois (France / La Réunion)", tags: ["Recrutement","Remote","Back-office"], missions: "Recrutement d’assistantes virtuelles / support administratif / back-office à distance via page officielle Emplois.", email: "contact@dasmind.fr", phone: "+33465848586", source: "https://www.dasmind.fr/emplois" },
+      { id: 3, ref: "MW-REC-0003", title: "MySecrétaire — Candidater (France) | Télésecrétariat", tags: ["Télésecrétariat","Recrutement","RDV"], missions: "Candidature télésecrétariat : réception appels, prise de rendez-vous, gestion d’agenda selon missions.", email: "", phone: "+33973060273", source: "https://www.mysecretaire.com/offre/carriere/candidater/" },
+      { id: 4, ref: "MW-REC-0004", title: "Serenity Center — Télésecrétariat médical (France)", tags: ["Télésecrétariat","Médical","RDV"], missions: "Prestataire de télésecrétariat : opportunités selon besoins (prise d’appels, RDV, gestion agenda).", email: "contact@serenitycenter.fr", phone: "+33971091886", source: "https://serenitycenter.fr/" },
+      { id: 5, ref: "MW-REC-0005", title: "STC — Télésecrétariat médical (France)", tags: ["Télésecrétariat","Médical","Support"], missions: "Télésecrétariat médical : gestion appels patients, agenda, RDV. Contact officiel via site.", email: "", phone: "+33184801519", source: "https://secretariat-medical-en-ligne.fr/contactez-stc-telesecretariat-medical/" },
+      { id: 6, ref: "MW-REC-0006", title: "Clicfone — Permanence téléphonique (France)", tags: ["Télésecrétariat","Permanence","Appels"], missions: "Permanence téléphonique externalisée : traitement appels entrants et transmission urgences / messages.", email: "", phone: "+33175438420", source: "https://www.clicfone.com/" },
+      { id: 7, ref: "MW-REC-0007", title: "Eufonie — Télésecrétariat / assistant virtuel (France)", tags: ["Télésecrétariat","BPO","Agenda"], missions: "Télésecrétariat et assistant virtuel externalisé : agendas, RDV, comptes rendus, transcription audio.", email: "", phone: "", source: "https://www.eufonie.fr/telesecretariat-assistant-virtuel/" },
+      { id: 8, ref: "MW-REC-0008", title: "Bureau24 — Secrétariat à distance 24/7 (France)", tags: ["Télésecrétariat","24/7","PME"], missions: "Secrétariat à distance et standard externalisé : appels, messages, RDV, suivi via portail.", email: "", phone: "", source: "https://www.bureau24.fr/" },
+      { id: 9, ref: "MW-REC-0009", title: "Pro-Standard — Télésecrétariat / centre de contact (France)", tags: ["Télésecrétariat","Centre de contact","B2B"], missions: "Télésecrétariat externalisé : gestion d’appels, messages, RDV, suivi client (B2B).", email: "contact@pro-standard.com", phone: "+33480534280", source: "https://pro-standard.com/" },
+      { id: 10, ref: "MW-REC-0010", title: "VotreAssistantVirtuel — Standard téléphonique (France)", tags: ["Télésecrétariat","Appels","RDV"], missions: "Service standard téléphonique / prise d’appels : organisation et transmission urgences (service d’assistance).", email: "", phone: "+33755502685", source: "https://votreassistantvirtuel.com/nos-services/standard-telephonique" },
+      { id: 11, ref: "MW-REC-0011", title: "Groovelsoftware — Assistantes virtuelles (France)", tags: ["Externalisation","Assistantes virtuelles","Équipe"], missions: "Prestataire d’assistantes virtuelles : mise en relation, externalisation administrative à distance.", email: "", phone: "+33769916958", source: "https://groovelsoftware.fr/assistantes-virtuelles/" },
+      { id: 12, ref: "MW-REC-0012", title: "Thelem — Télésecrétariat externalisé (France)", tags: ["Télésecrétariat","Permanence","RDV"], missions: "Télésecrétariat : prise d’appels, RDV, messages et permanence téléphonique pour entreprises / cabinets.", email: "", phone: "", source: "https://www.thelem.fr/" },
+      { id: 13, ref: "MW-REC-0013", title: "Plateya — Plateforme Office Managers / Assistants (France)", tags: ["Plateforme","Assistants","Freelance"], missions: "Plateforme de mise en relation entre entreprises et assistants / office managers (missions & recrutement).", email: "", phone: "", source: "https://www.plateya.fr/" },
+      { id: 14, ref: "MW-REC-0014", title: "AssistanceVirtuelle.com — Entreprise d’assistanat virtuel (France)", tags: ["Assistanat","Entreprise","Mise en relation"], missions: "Entreprise d’assistance virtuelle : mise en relation avec équipe / profils selon les besoins clients.", email: "", phone: "", source: "https://www.assistancevirtuelle.com/contact/" },
+      { id: 15, ref: "MW-REC-0015", title: "Optiserv — Télésecrétariat (France) | Contact officiel", tags: ["Télésecrétariat","Support","Externalisation"], missions: "Télésecrétariat / permanence téléphonique : gestion appels et RDV selon prestation.", email: "contact@optiserv.fr", phone: "+33971091886", source: "https://www.serenitycenter.fr/" },
+      { id: 16, ref: "MW-REC-0016", title: "Intecfy — Collaboration remote (Europe)", tags: ["Remote","Europe","Support"], missions: "Opportunités de collaboration / support à distance selon projets (contact entreprise).", email: "info@intecfy.com", phone: "+34614121970", source: "https://intecfy.com/" },
+      { id: 17, ref: "MW-REC-0017", title: "Eneco — Contact recruteur (Europe)", tags: ["Europe","Recruteur","Support"], missions: "Contact recrutement Europe (opportunités support / administratif selon besoins).", email: "recruiter@eneco.com", phone: "+31624227486", source: "https://www.eneco.com/" },
+      { id: 18, ref: "MW-REC-0018", title: "Bureau24 — Secrétariat à distance (France) | Contact entreprise", tags: ["Télésecrétariat","Externalisation","RDV"], missions: "Opportunités et demandes de secrétariat externalisé. Contact via site officiel.", email: "", phone: "", source: "https://www.bureau24.fr/" },
+      { id: 19, ref: "MW-REC-0019", title: "Eufonie — Contact Télésecrétariat (France)", tags: ["Télésecrétariat","BPO","Externalisation"], missions: "Services télésecrétariat & assistant virtuel : opportunités/missions via contact entreprise.", email: "", phone: "", source: "https://www.eufonie.fr/telesecretariat-assistant-virtuel/" },
+      { id: 20, ref: "MW-REC-0020", title: "Clicfone — Contact permanence téléphonique (France)", tags: ["Télésecrétariat","Appels","Support"], missions: "Permanence téléphonique : structure professionnelle pour externalisation appels / missions.", email: "", phone: "+33175438420", source: "https://www.clicfone.com/" }
+    ];
+
+    const $q = document.getElementById("q");
+    const $type = document.getElementById("type");
+    const $pays = document.getElementById("pays");
+    const $reset = document.getElementById("reset");
+    const $grid = document.getElementById("grid");
+    const $count = document.getElementById("count");
+
+    function safe(str){
+      return (str||"").replace(/[&<>"]/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[s]));
+    }
+    function normalize(str){ return (str||"").toLowerCase().trim(); }
+
+    function detectCountry(ad){
+      const t = normalize(ad.title);
+      if (t.includes("europe")) return "europe";
+      if (t.includes("france") || t.includes("réunion")) return "france";
+      return "";
+    }
+
+    function render(list){
+      $count.textContent = `${list.length} annonce(s)`;
+      $grid.innerHTML = list.map(ad=>{
+        const tags = (ad.tags||[]).slice(0,7).map(t=>`<span class="tag">${safe(t)}</span>`).join("");
+        return `
+          <article class="card">
+            <div class="badge">Accès réservé</div>
+            <div class="ref">Référence : <code>${safe(ad.ref)}</code></div>
+            <h3 class="title">${safe(ad.title)}</h3>
+            <div class="meta">${tags}</div>
+
+            <div class="label">Missions</div>
+            <p class="txt">${safe(ad.missions||"")}</p>
+
+            <div class="label" style="margin-top:10px">Source</div>
+            <p class="txt"><a href="${safe(ad.source)}" target="_blank" rel="noopener">${safe(ad.source)}</a></p>
+
+            <div class="lockedBox">
+              <strong>Accès réservé aux profils Madawork</strong>
+              <p class="txt" style="margin-top:6px">Créez votre profil pour débloquer ce contact.</p>
+            </div>
+
+            <div class="actions">
+              <a class="btn primary" href="https://portail.madawork.com/postuler" target="_blank" rel="noopener">Créer profil pour débloquer</a>
+              <button class="btn" onclick="navigator.clipboard.writeText('${safe(ad.ref)}').then(()=>alert('Référence copiée : ${safe(ad.ref)}')).catch(()=>prompt('Copiez la référence :','${safe(ad.ref)}'));">Copier la référence</button>
+              <a class="btn" href="${safe(ad.source)}" target="_blank" rel="noopener">Voir la source</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function applyFilters(){
+      const q = normalize($q.value);
+      const type = normalize($type.value);
+      const pays = normalize($pays.value);
+
+      const out = ADS.filter(ad=>{
+        const hay = normalize(
+          (ad.ref||"") + " " + (ad.title||"") + " " + (ad.missions||"") + " " + (ad.tags||[]).join(" ")
+        );
+        const okQ = !q || hay.includes(q);
+
+        const hayType = hay;
+        const okType = !type || hayType.includes(type);
+
+        const country = detectCountry(ad);
+        const okPays = !pays || country === pays;
+
+        return okQ && okType && okPays;
+      });
+
+      render(out);
+    }
+
+    $q.addEventListener("input", applyFilters);
+    $type.addEventListener("change", applyFilters);
+    $pays.addEventListener("change", applyFilters);
+
+    $reset.addEventListener("click", ()=>{
+      $q.value = "";
+      $type.value = "";
+      $pays.value = "";
+      applyFilters();
+    });
+
+    // init
+    render(ADS);
+  </script>
+</body>
+</html>

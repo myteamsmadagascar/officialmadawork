@@ -1,0 +1,478 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+
+  <!-- ✅ SEO -->
+  <title>Packs Centre Madawork — Offshore, BPO & Télétravail | Madagascar</title>
+  <meta name="description" content="Découvrez les Packs Centre Madawork : suivi employés & pointage, recouvrement éthique, pack visibilité (vidéo/design), services clients, télésecrétariat, télémarketing, back-office & support IT. Mise en place rapide et suivi en temps réel." />
+  <link rel="canonical" href="https://madawork.com/packs.html" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- ✅ OG -->
+  <meta property="og:title" content="Packs Centre Madawork" />
+  <meta property="og:description" content="Pack pointage & suivi, recouvrement éthique, visibilité (vidéo/design), services clients, télésecrétariat, télémarketing, back-office & support IT." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://madawork.com/packs.html" />
+  <meta property="og:image" content="https://madawork.com/images/couvertureportail.png" />
+
+  <link rel="icon" href="images/logomadawork.png">
+  <link rel="apple-touch-icon" href="images/logomadawork.png">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0b1220;
+      --muted:#5b667a;
+      --shadow:0 10px 26px rgba(17,24,39,.08);
+      --blue:#1e90ff;
+      --red:#ff2d55;
+      --softBlue:rgba(30,144,255,.12);
+      --softRed:rgba(255,45,85,.10);
+      --r:24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 10%, var(--softBlue), transparent 60%),
+        radial-gradient(900px 600px at 85% 10%, var(--softRed), transparent 60%),
+        var(--bg);
+      min-height:100vh;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1120px;margin:0 auto;padding:18px 14px 90px}
+
+    /* Header */
+    .top{
+      border:2px solid rgba(30,144,255,.32);
+      border-radius:var(--r);
+      background:rgba(255,255,255,.92);
+      box-shadow:var(--shadow);
+      padding:14px;
+      backdrop-filter:blur(10px);
+    }
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:56px;width:auto;display:block}
+    .tag{font-size:13px;color:var(--muted);font-weight:900;line-height:1.25}
+    .tag b{color:var(--text)}
+
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:950;
+      border:2px solid rgba(255,45,85,.22);
+      background:#fff;
+      box-shadow:0 10px 18px rgba(17,24,39,.05);
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+    .pill.blue{border-color:rgba(30,144,255,.32)}
+    .pill:hover{transform:translateY(-1px)}
+
+    /* Hero */
+    .hero{
+      margin-top:14px;
+      border-radius:var(--r);
+      border:2px solid rgba(30,144,255,.14);
+      background:rgba(255,255,255,.95);
+      box-shadow:var(--shadow);
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-80px -80px auto auto;
+      width:320px;height:320px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, rgba(255,45,85,.18), transparent 60%);
+      pointer-events:none;
+    }
+
+    h1{margin:0 0 10px;font-size:26px;line-height:1.15}
+    .lead{margin:0;color:var(--muted);font-weight:850;line-height:1.65}
+    .lead strong{color:var(--text)}
+    .owner{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .owner a{
+      font-weight:1000;
+      padding:8px 10px;
+      border-radius:999px;
+      border:2px solid rgba(17,24,39,.10);
+      background:#fff;
+      box-shadow:0 10px 18px rgba(17,24,39,.04);
+    }
+
+    .cta{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:12px 14px;border-radius:16px;
+      font-weight:1000;
+      border:2px solid rgba(30,144,255,.22);
+      background:#fff;
+      box-shadow:0 10px 22px rgba(17,24,39,.06);
+      transition:.15s ease;
+    }
+    .btn.primary{background:#0b1220;color:#fff;border-color:rgba(11,18,32,.08)}
+    .btn.red{border-color:rgba(255,45,85,.30)}
+    .btn:hover{transform:translateY(-1px)}
+
+    /* Cards */
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+    @media(max-width:860px){.grid{grid-template-columns:1fr}}
+
+    .card{
+      border:2px solid rgba(30,144,255,.14);
+      border-radius:var(--r);
+      padding:14px;
+      background:rgba(255,255,255,.95);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-60px -60px auto auto;
+      width:220px;height:220px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, rgba(30,144,255,.16), transparent 62%);
+      pointer-events:none;
+    }
+
+    .title{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:0 0 10px}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      font-weight:1100;font-size:12px;
+      background:#fff;border:2px solid rgba(17,24,39,.10);
+      box-shadow:0 10px 18px rgba(17,24,39,.04);
+      letter-spacing:.2px;
+      white-space:nowrap;
+    }
+    .badge .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(180deg,var(--blue),var(--red))}
+    .card h2{margin:0;font-size:16px;font-weight:1100}
+    .mini{margin:-2px 0 10px;color:var(--muted);font-weight:850;line-height:1.55;font-size:13px}
+
+    ul{margin:0;padding-left:18px;color:var(--muted);font-weight:850;line-height:1.75}
+    li{margin:3px 0}
+
+    /* Big sections */
+    .panel{
+      margin-top:14px;
+      border-radius:var(--r);
+      border:2px solid rgba(255,45,85,.14);
+      background:rgba(255,255,255,.95);
+      box-shadow:var(--shadow);
+      padding:14px;
+    }
+    .panel h3{margin:0 0 8px;font-size:16px;font-weight:1100}
+    .cols{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+    @media(max-width:920px){.cols{grid-template-columns:1fr}}
+    .box{
+      border-radius:18px;
+      padding:12px;
+      background:#fff;
+      border:2px solid rgba(30,144,255,.14);
+      box-shadow:0 10px 18px rgba(17,24,39,.04);
+    }
+    .box b{font-weight:1100}
+    .box p{margin:6px 0 0;color:var(--muted);font-weight:850;line-height:1.55;font-size:13px}
+
+    .bottom{
+      margin-top:16px;
+      border-radius:var(--r);
+      border:2px solid rgba(255,45,85,.14);
+      background:rgba(255,255,255,.95);
+      box-shadow:var(--shadow);
+      padding:14px;
+      text-align:center;
+    }
+    .slogan{margin:0;font-weight:1150;font-size:15px;line-height:1.45}
+    .subSlogan{margin:6px 0 0;color:var(--muted);font-weight:850;line-height:1.55;font-size:13px}
+    .footer{margin-top:14px;text-align:center;color:var(--muted);font-size:12px;font-weight:900}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- ✅ HEADER -->
+    <div class="top">
+      <div class="bar">
+        <div class="brand">
+          <img src="images/logomadawork.png" alt="Madawork">
+          <div class="tag">
+            <b>Packs Centre Madawork</b> — Offshore • BPO • Télétravail • Services & Formation
+          </div>
+        </div>
+
+        <nav>
+          <a class="pill blue" href="index.html">Accueil</a>
+          <a class="pill blue" href="services.html">Services entreprise</a>
+          <a class="pill blue" href="packs.html">Packs Centre</a>
+          <a class="pill" href="gestion.html">Gestion</a>
+          <a class="pill" href="contact.html">Contact</a>
+          <a class="pill blue" href="https://portail.madawork.com" target="_blank" rel="noopener">Portail</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ✅ HERO -->
+    <section class="hero">
+      <h1>Packs Centre Madawork : une solution complète, clé en main</h1>
+      <p class="lead">
+        Des packs conçus pour les entreprises <strong>nationales</strong> et <strong>internationales</strong> :
+        <strong>suivi employés</strong>, <strong>recouvrement éthique</strong>, <strong>visibilité digitale</strong>,
+        <strong>service client</strong>, <strong>télésecrétariat</strong>, <strong>télémarketing</strong>,
+        <strong>back-office</strong> et <strong>support IT</strong>.
+      </p>
+
+      <div class="owner">
+        <a href="https://cv.madawork.com/naominisi" target="_blank" rel="noopener">👤 Centre dirigé par : Mme Naomi Nisi</a>
+        <a href="contact.html">📩 Demander un devis</a>
+      </div>
+
+      <div class="cta">
+        <a class="btn primary" href="contact.html">📩 Demander un devis (Pack)</a>
+        <a class="btn" href="https://portail.madawork.com/demandedevisoffshore" target="_blank" rel="noopener">🏢 Devis centre offshore</a>
+        <a class="btn red" href="https://portail.madawork.com" target="_blank" rel="noopener">🌍 Accéder au portail</a>
+      </div>
+    </section>
+
+    <!-- ✅ PACKS -->
+    <div class="grid">
+
+      <!-- Pack suivi employés -->
+      <div class="card">
+        <div class="title">
+          <h2>Pack Suivi employés & pointage</h2>
+          <span class="badge"><span class="dot"></span> Contrôle présence</span>
+        </div>
+        <div class="mini">
+          Mise en place d’un <strong>système de pointage</strong> et d’un tableau de bord
+          pour contrôler la présence et l’activité en toute transparence.
+        </div>
+        <ul>
+          <li>Proposition / création d’un site de pointage (sur mesure)</li>
+          <li>Accès pointage : entrée / sortie / temps de travail</li>
+          <li>Rapports : jour / semaine / mois</li>
+          <li>Historique consultable et exportable</li>
+          <li>Demande d’autorisation : retard / absence</li>
+          <li>Demandes de congé (workflow validation)</li>
+          <li>Réclamations / demandes (support interne)</li>
+        </ul>
+      </div>
+
+      <!-- Pack recouvrement -->
+      <div class="card">
+        <div class="title">
+          <h2>Pack Recouvrement & relances clients</h2>
+          <span class="badge"><span class="dot"></span> Éthique</span>
+        </div>
+        <div class="mini">
+          Relance structurée pour améliorer la récupération des paiements,
+          <strong>dans le respect de l’éthique</strong> et de l’image de votre entreprise.
+        </div>
+        <ul>
+          <li>Relance email structurée + scripts</li>
+          <li>Relance par appel téléphonique</li>
+          <li>Rappels automatiques (selon process)</li>
+          <li>Suivi et traçabilité dans tableau de bord</li>
+          <li>Escalade des cas sensibles (validation client)</li>
+        </ul>
+      </div>
+
+      <!-- Pack visibilité -->
+      <div class="card">
+        <div class="title">
+          <h2>Pack Visibilité & Communication</h2>
+          <span class="badge"><span class="dot"></span> Branding</span>
+        </div>
+        <div class="mini">
+          Une offre complète pour booster votre image : contenu, design, vidéos, catalogue,
+          communication digitale et présence professionnelle.
+        </div>
+        <ul>
+          <li>Vidéographie (Reels / TikTok / pub / présentation)</li>
+          <li>Infographie : design, menus, catalogues, affiches</li>
+          <li>Création visuels boutiques / restaurants / hôtels</li>
+          <li>Communication dernier cri (ton premium)</li>
+          <li>Gestion contenus + calendrier éditorial</li>
+        </ul>
+      </div>
+
+      <!-- Sites web -->
+      <div class="card">
+        <div class="title">
+          <h2>Pack Site web (statique ou dynamique)</h2>
+          <span class="badge"><span class="dot"></span> Conversion</span>
+        </div>
+        <div class="mini">
+          Un site qui convertit : design moderne, rapide, responsive,
+          et pensé pour générer des demandes.
+        </div>
+        <ul>
+          <li>Site vitrine statique (rapide et élégant)</li>
+          <li>Site dynamique (contenus / formulaire / base)</li>
+          <li>Pages de vente (landing pages)</li>
+          <li>SEO de base + structure Google-friendly</li>
+          <li>Intégration WhatsApp / formulaire / CTA</li>
+        </ul>
+      </div>
+
+      <!-- Gestion contenu -->
+      <div class="card">
+        <div class="title">
+          <h2>Pack Gestion contenu & modération</h2>
+          <span class="badge"><span class="dot"></span> Réputation</span>
+        </div>
+        <div class="mini">
+          Contrôle et animation de vos canaux : blog, forum, site, chat, réseaux sociaux.
+          Vos clients sont accompagnés, votre image est protégée.
+        </div>
+        <ul>
+          <li>Traitement / gestion / modération blog & forum</li>
+          <li>Gestion chat site web</li>
+          <li>Gestion réseaux sociaux (réponses + modération)</li>
+          <li>Escalade des demandes sensibles</li>
+          <li>Rapport périodique d’activité</li>
+        </ul>
+      </div>
+
+      <!-- Back office + support IT -->
+      <div class="card">
+        <div class="title">
+          <h2>Pack Back-office & Support IT</h2>
+          <span class="badge"><span class="dot"></span> Process</span>
+        </div>
+        <div class="mini">
+          Exécution opérationnelle : du premier contact jusqu’à la livraison
+          et la fidélisation client.
+        </div>
+        <ul>
+          <li>Process accueil → traitement → livraison → fidélisation</li>
+          <li>Traitement des dossiers / commandes</li>
+          <li>Support IT de base (selon besoin)</li>
+          <li>Coordination interne + suivi qualité</li>
+          <li>Reporting transparent</li>
+        </ul>
+      </div>
+
+      <!-- Services clients -->
+      <div class="card">
+        <div class="title">
+          <h2>Pack Services clients & télésecrétariat</h2>
+          <span class="badge"><span class="dot"></span> Externalisation</span>
+        </div>
+        <div class="mini">
+          Externalisez votre accueil et votre relation client sans perdre le contrôle.
+          Nous assurons le traitement : mail, appels, réseaux sociaux.
+        </div>
+        <ul>
+          <li>Accueil mail / appel / réseaux sociaux</li>
+          <li>Appels entrants (standard externalisé)</li>
+          <li>Télésecrétariat / prise de RDV</li>
+          <li>Scripts + ton de marque + suivi</li>
+          <li>Rapports : volume, délais, satisfaction</li>
+        </ul>
+      </div>
+
+      <!-- Telemarketing / Téléoperation -->
+      <div class="card">
+        <div class="title">
+          <h2>Pack Télémarketing / Téléopération</h2>
+          <span class="badge"><span class="dot"></span> RDV & leads</span>
+        </div>
+        <div class="mini">
+          Détection de leads, prise de RDV commerciaux et relances structurées,
+          orientées résultats.
+        </div>
+        <ul>
+          <li>Détection et qualification de leads</li>
+          <li>Prise de RDV commercial</li>
+          <li>Relances / objections / optimisation scripts</li>
+          <li>Tableau de bord (KPI, résultats)</li>
+          <li>Équipe flexible selon volume</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <!-- ✅ ÉTHIQUE -->
+    <section class="panel">
+      <h3>Éthique & conformité</h3>
+      <p class="lead" style="margin:0">
+        Madawork travaille dans le respect des règles, de l’image des marques, et des valeurs humaines.
+      </p>
+
+      <div class="cols">
+        <div class="box">
+          <b>✅ Respect & professionnalisme</b>
+          <p>Discours encadré, scripts propres, comportement strictement professionnel.</p>
+        </div>
+        <div class="box">
+          <b>🚫 Missions non acceptées</b>
+          <p>Le centre ne traite pas d’opérations à caractère : voyance, cartomancie, érotique.</p>
+        </div>
+        <div class="box">
+          <b>🔒 Image de marque</b>
+          <p>Relances et messages dans le respect de votre identité et de votre éthique.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ PROMESSES -->
+    <section class="panel">
+      <h3>Pourquoi choisir le Centre Madawork ?</h3>
+      <p class="lead" style="margin:0">
+        Une mise en place rapide, des équipes sélectionnées, et un suivi transparent,
+        comme si vous étiez sur le site de production.
+      </p>
+
+      <div class="cols">
+        <div class="box">
+          <b>⚡ Mise en place rapide</b>
+          <p>Démarrage rapide après validation : outils + scripts + équipe + suivi.</p>
+        </div>
+        <div class="box">
+          <b>👥 Talents hautement qualifiés</b>
+          <p>Personnel sélectionné et formé. Niveau pro, discours clair, suivi qualité.</p>
+        </div>
+        <div class="box">
+          <b>📊 Transparence totale</b>
+          <p>Reporting en temps réel et pilotage comme si vous étiez sur place.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✅ BOTTOM -->
+    <div class="bottom">
+      <p class="slogan">📌 Madawork — Packs clairs, mise en place rapide, résultats mesurables.</p>
+      <p class="subSlogan">Décrivez votre besoin : nous vous envoyons une proposition et un devis.</p>
+
+      <div class="cta" style="justify-content:center">
+        <a class="btn primary" href="contact.html">📩 Demander un devis</a>
+        <a class="btn" href="https://portail.madawork.com/demandedevisoffshore" target="_blank" rel="noopener">🏢 Devis offshore</a>
+        <a class="btn" href="index.html">← Retour à l’accueil</a>
+      </div>
+    </div>
+
+    <div class="footer">© Madawork.com — Madagascar</div>
+  </div>
+  <script src="retour.js"></script>
+</body>
+</html>

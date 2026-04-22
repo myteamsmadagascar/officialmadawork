@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- ✅ SEO TITLE -->
+  <title>Madawork.com — Plateforme BPO, Offshore, Freelancing & Télétravail à Madagascar</title>
+
+  <!-- ✅ SEO DESCRIPTION -->
+  <meta name="description" content="Madawork.com : la plus grande plateforme professionnelle de l’offshoring, BPO, télétravail et freelancing à Madagascar. Centres offshore, services externalisés, talents, missions, petites annonces, formation en option." />
+
+  <!-- ✅ KEYWORDS -->
+  <meta name="keywords" content="Madawork, Madagascar, BPO, offshore, centre offshore, externalisation, call center, freelancing, télétravail, talents, missions, annonces, recrutement, devis offshore" />
+
+  <!-- ✅ CANONICAL + ROBOTS -->
+  <link rel="canonical" href="https://madawork.com/" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+
+  <!-- ✅ OPEN GRAPH -->
+  <meta property="og:title" content="Madawork.com — La plus grande plateforme Offshore & Freelancing à Madagascar" />
+  <meta property="og:description" content="Services BPO, centres offshore, externalisation, talents, missions, petites annonces. Demandez un devis centre offshore ou contactez-nous." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://madawork.com/" />
+  <meta property="og:image" content="https://madawork.com/images/couvertureportail.png" />
+
+  <!-- ✅ TWITTER CARD -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Madawork.com — Offshore & Freelancing" />
+  <meta name="twitter:description" content="Offshore, BPO, externalisation, talents, missions. Demandez un devis centre offshore." />
+  <meta name="twitter:image" content="https://madawork.com/images/couvertureportail.png" />
+
+  <!-- ✅ ICON -->
+  <link rel="icon" href="images/logomadawork.png">
+  <link rel="apple-touch-icon" href="images/logomadawork.png">
+
+  <!-- ✅ PERFORMANCE -->
+  <meta name="theme-color" content="#d4af37" />
+  <meta name="format-detection" content="telephone=no">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0b1220;
+      --muted:#5b667a;
+      --shadow:0 10px 26px rgba(17,24,39,.08);
+
+      --blue:#1e90ff;
+      --red:#ff2d55;
+
+      --gold:#d4af37;
+      --softGold:rgba(212,175,55,.14);
+
+      --softBlue:rgba(30,144,255,.10);
+      --softRed:rgba(255,45,85,.09);
+
+      --r:24px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 10%, var(--softGold), transparent 60%),
+        radial-gradient(900px 600px at 85% 10%, var(--softRed), transparent 60%),
+        radial-gradient(900px 600px at 50% 100%, var(--softBlue), transparent 70%),
+        var(--bg);
+    }
+
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:1120px;margin:auto;padding:18px 14px 140px}
+
+    /* HEADER */
+    header{
+      background:rgba(255,255,255,.96);
+      border-radius:var(--r);
+      border:2px solid rgba(212,175,55,.35);
+      box-shadow:var(--shadow);
+      padding:14px;
+      backdrop-filter: blur(10px);
+    }
+    .bar{
+      display:flex;flex-wrap:wrap;
+      gap:12px;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .brand{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      min-width:260px;
+    }
+    .brand img{height:70px;width:auto;display:block}
+@media(max-width:520px){ .brand img{height:20px;} }
+
+    .brand .txt{display:flex;flex-direction:column;gap:4px;line-height:1.15}
+    .brand .txt strong{font-size:15px;font-weight:1100}
+    .brand .txt small{font-size:12px;color:var(--muted);font-weight:950}
+
+    nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .pill{
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:1000;
+      background:#fff;
+      border:2px solid rgba(212,175,55,.35);
+      white-space:nowrap;
+      transition:.15s ease;
+      box-shadow:0 10px 18px rgba(17,24,39,.05);
+    }
+    .pill.blue{border-color:rgba(30,144,255,.32)}
+    .pill.red{border-color:rgba(255,45,85,.35)}
+    .pill:hover{transform:translateY(-1px)}
+
+    /* SLIDER */
+    .slider{
+      margin-top:14px;
+      border-radius:var(--r);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      position:relative;
+      height:260px;
+      background:#0b1220;
+      border:2px solid rgba(212,175,55,.20);
+    }
+    @media(min-width:900px){ .slider{height:420px;} }
+
+    .slide{
+      position:absolute; inset:0;
+      opacity:0;
+      transition:opacity 1s ease;
+      background:center/contain no-repeat;
+    }
+    .slide.active{opacity:1}
+
+    .slider-dots{
+      position:absolute;
+      left:50%;
+      bottom:12px;
+      transform:translateX(-50%);
+      display:flex;
+      gap:8px;
+      z-index:5;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(0,0,0,.20);
+      border:1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(10px);
+    }
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:rgba(255,255,255,.45);
+      border:1px solid rgba(0,0,0,.25);
+      cursor:pointer;
+    }
+    .dot.active{background:#fff}
+
+    /* HERO */
+    .hero{
+      margin-top:14px;
+      background:rgba(255,255,255,.96);
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      padding:18px;
+      border:2px solid rgba(212,175,55,.20);
+    }
+    h1{margin:6px 0;font-size:26px}
+
+    .neon{
+      display:inline-block;
+      padding:10px 14px;
+      border-radius:18px;
+      background:linear-gradient(135deg, rgba(212,175,55,.26), rgba(255,255,255,.85));
+      border:2px solid rgba(212,175,55,.35);
+      box-shadow:
+        0 10px 24px rgba(212,175,55,.14),
+        0 0 18px rgba(212,175,55,.10);
+      font-weight:1200;
+      line-height:1.15;
+    }
+
+    .lead{color:var(--muted);font-weight:900;line-height:1.7;margin:10px 0 0}
+
+    @media(min-width:900px){
+      .hero{padding:24px}
+      h1{font-size:32px}
+      .lead{font-size:16px}
+    }
+
+    /* BUTTONS */
+    .cta{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+    .btn{
+      padding:12px 14px;
+      border-radius:16px;
+      font-weight:1100;
+      border:2px solid rgba(212,175,55,.28);
+      background:#fff;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      transition:.15s ease;
+      box-shadow:0 10px 22px rgba(17,24,39,.06);
+    }
+    .btn.primary{background:#0b1220;color:#fff;border-color:#0b1220}
+    .btn.red{border-color:rgba(255,45,85,.35)}
+
+    .btn.gold{
+      background:linear-gradient(135deg, rgba(212,175,55,.95), rgba(255,255,255,.85));
+      border:2px solid rgba(212,175,55,.55);
+      color:#0b1220;
+      font-weight:1200;
+      box-shadow:
+        0 12px 28px rgba(212,175,55,.18),
+        0 0 18px rgba(212,175,55,.10);
+    }
+
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:scale(.99)}
+
+    /* QUICK ACTIONS */
+    .quick-actions{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+      gap:10px;
+      align-items:stretch;
+    }
+    @media(max-width:1100px){ .quick-actions{grid-template-columns:repeat(3,1fr)} }
+    @media(max-width:820px){ .quick-actions{grid-template-columns:repeat(2,1fr)} }
+    @media(max-width:520px){ .quick-actions{grid-template-columns:1fr} }
+
+    .qa{
+      border-radius:18px;
+      padding:12px 14px;
+      background:#fff;
+      border:2px solid rgba(212,175,55,.22);
+      box-shadow:0 10px 22px rgba(17,24,39,.06);
+      font-weight:1100;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      text-align:center;
+      min-height:56px;
+      transition:.15s ease;
+    }
+    .qa.primary{
+      background:linear-gradient(135deg, rgba(212,175,55,.95), rgba(255,45,85,.85));
+      color:#fff;
+      border:none;
+    }
+    .qa.blue{border-color:rgba(30,144,255,.26)}
+    .qa:hover{transform:translateY(-1px)}
+    .qa:active{transform:scale(.99)}
+
+    /* SECTION */
+    .section{
+      margin-top:14px;
+      background:#fff;
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      padding:16px;
+      border:2px solid rgba(212,175,55,.18);
+    }
+    .section h2{margin:0 0 8px}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:12px;
+      margin-top:12px;
+    }
+    .card{
+      border-radius:22px;
+      border:2px solid rgba(212,175,55,.18);
+      padding:14px;
+      background:#fff;
+    }
+    .badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:1100;
+      border:2px solid rgba(17,24,39,.12);
+      margin-bottom:6px;
+      background:#fff;
+    }
+    .badge.red{border-color:rgba(255,45,85,.35)}
+    .badge.blue{border-color:rgba(30,144,255,.35)}
+    .badge.gold{border-color:rgba(212,175,55,.45)}
+    .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+
+    footer{
+      text-align:center;
+      margin-top:20px;
+      font-size:12px;
+      color:var(--muted);
+      font-weight:1100;
+    }
+
+    /* VIDEO */
+    .videoWrap{
+      margin-top:12px;
+      border-radius:24px;
+      overflow:hidden;
+      box-shadow:0 14px 40px rgba(0,0,0,.12);
+      border:2px solid rgba(212,175,55,.22);
+      background:#000;
+      aspect-ratio: 16 / 9;
+      position:relative;
+    }
+    .videoWrap iframe{
+      width:100%;
+      height:100%;
+      border:0;
+      display:block;
+    }
+
+    .videoControls{
+      margin-top:10px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .btnSound{
+      padding:12px 14px;
+      border-radius:16px;
+      font-weight:1100;
+      border:2px solid rgba(212,175,55,.28);
+      background:linear-gradient(135deg, rgba(212,175,55,.95), rgba(255,45,85,.85));
+      color:#fff;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      cursor:pointer;
+      box-shadow:0 10px 22px rgba(17,24,39,.10);
+      user-select:none;
+    }
+    .btnSound:active{transform:scale(.99)}
+
+    /* FLOAT : Poster profil */
+    .float-profil{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:9999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 16px;
+      border-radius:999px;
+      font-weight:1200;
+      color:#fff;
+      background:linear-gradient(135deg,var(--blue),var(--red));
+      box-shadow:0 14px 30px rgba(0,0,0,.25);
+      border:2px solid rgba(255,255,255,.22);
+    }
+    .float-profil:hover{transform:translateY(-1px)}
+    .float-profil:active{transform:scale(.99)}
+    @media(max-width:520px){
+      .float-profil{left:12px;right:12px;bottom:12px;width:auto}
+    }
+
+    /* FLOAT : WhatsApp */
+    .float-wa{
+      position:fixed;
+      left:16px;
+      bottom:16px;
+      z-index:9999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 16px;
+      border-radius:999px;
+      font-weight:1200;
+      color:#fff;
+      background:linear-gradient(135deg,#16a34a,#22c55e);
+      box-shadow:0 14px 30px rgba(0,0,0,.25);
+      border:2px solid rgba(255,255,255,.22);
+    }
+    .float-wa:hover{transform:translateY(-1px)}
+    .float-wa:active{transform:scale(.99)}
+    @media(max-width:520px){
+      .float-wa{left:12px;bottom:72px}
+    }
+  </style>
+
+  <!-- ✅ Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"Organization",
+    "name":"Madawork",
+    "url":"https://madawork.com/",
+    "logo":"https://madawork.com/images/logomadawork.png",
+    "sameAs":[
+      "https://portail.madawork.com",
+      "https://cv.madawork.com"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+<div class="wrap">
+
+<header>
+  <div class="bar">
+    <div class="brand">
+      <img src="images/logomadawork.png" alt="Madawork logo">
+      <div class="txt">
+        <strong>Plateforme professionnelle des opportunités offshore</strong>
+        <small>Offshoring • Télétravail • Freelancing • Externalisation • Formation (option)</small>
+      </div>
+    </div>
+
+    <nav>
+      <a class="pill blue" href="index.html">Accueil</a>
+      <a class="pill" href="services.html">Services</a>
+      <a class="pill" href="packs.html">Packs</a>
+      <a class="pill" href="https://centre.madawork.com">Le centre offshore</a>
+      <a class="btn btnPrimary" href="https://formation.madawork.com/">
+  Formation teletravail debutant
+</a>
+<a class="btn btnPrimary" href="https://formation.madawork.com/testdefrancais.html">
+  Faire un test de francais
+</a>
+      <a class="pill blue" href="commandeoffshore.html">Devis centre offshore</a>
+      <a class="pill red" href="contactinternational.html">Contact international</a>
+      <a class="pill" href="contact.html#simple">Envoyer message</a>
+      
+      <a class="btn" href="vitrine.madawork.com">Commander un site ou Crm</a>
+      <a class="btn gold" href="https://cv.madawork.com" target="_blank" rel="noopener">
+  👤 Voir profils / Talents
+</a>
+      <a class="pill blue" href="https://portail.madawork.com" target="_blank" rel="noopener">Portail</a>
+      <a class="btn gold" href="formation.html">🎓  Formations Pro </a>
+      <a class="btn gold" href="inscription.html">✅ Inscription formation Pro</a>
+      <a class="btn btnPrimary" href="https://www.madawork.com/coursfrancais.html">
+  Cours de francais
+</a>
+      <a class="btn gold" href="https://formation.madawork.com/inscriptioninitiation.html"">🎓  Inscription Formation Télétravail</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ✅ SLIDER COVER -->
+<section class="slider" aria-label="Couverture MadaWork" id="mwSlider">
+  <div class="slide active" style="background-image:url('images/couvertureportail.png')"></div>
+  <div class="slide" style="background-image:url('images/clientcherche.png')"></div>
+  <div class="slide" style="background-image:url('images/profilfree.png')"></div>
+  <div class="slide" style="background-image:url('images/post.png')"></div>
+  <div class="slide" style="background-image:url('images/annonces.png')"></div>
+  <div class="slide" style="background-image:url('images/formationmadawork.png')"></div>
+
+  <!-- ✅ NOUVEAU -->
+  <div class="slide" style="background-image:url('images/formation.png')"></div>
+
+  <div class="slide" style="background-image:url('images/choisissez.png')"></div>
+  <div class="slide" style="background-image:url('images/logogrand.png')"></div>
+  <div class="slide" style="background-image:url('images/externalisation.png')"></div>
+
+  <div class="slider-dots" id="mwDots" aria-hidden="true"></div>
+</section>
+
+
+<section class="hero">
+  <h1>
+    <span class="neon">
+      La plus grande plateforme professionnelle de l’offshoring, télétravail, freelancing, services & formations à Madagascar
+    </span>
+  </h1>
+
+  <p class="lead">
+    <strong>Madawork</strong> centralise les opportunités offshore à Madagascar :
+    <strong>centres offshore</strong>, <strong>services BPO</strong>, <strong>externalisation</strong>,
+    <strong>profils freelances</strong>, <strong>missions</strong> et <strong>petites annonces</strong>.
+    <br><br>
+    <strong>Centre offshore Madawork :</strong> de la création à la livraison du service BPO —
+    sélection, tests, formation, simulation, lancement, supervision, contrôle qualité, reporting et montée en compétence.
+  </p>
+
+  <div class="cta">
+    <a class="btn primary" href="commandeoffshore.html">📄 Devis centre offshore</a>
+    <a class="btn red" href="contactinternational.html">✉️ Prise de contact/Détection de projet</a>
+    <a class="btn" href="contact.html#simple">👤 Ecrire à Madawork</a>
+    <a class="btn" href="https://cv.madawork.com" target="_blank" rel="noopener">?? Talents</a>
+    <a class="btn" href="https://portail.madawork.com" target="_blank" rel="noopener">🌍 Portail</a>
+  </div>
+
+  <div class="quick-actions">
+    
+    <a class="qa blue" href="https://cv.madawork.com" target="_blank" rel="noopener">🔎 Chercher un profil / Talents</a>
+    <a class="qa" href="commandeoffshore.html">📄 Devis offshore</a>
+    <a class="qa" href="contactinternational.html">✉️ Contact</a>
+    <a class="qa primary" href="https://portail.madawork.com/postermission.html" target="_blank" rel="noopener">📣 Publier mission</a>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Accès rapide</h2>
+
+  <div class="grid">
+
+    <div class="card">
+      <span class="badge blue">Formation en ligne</span>
+      <h3>Freelancing & Télétravail</h3>
+      <p class="lead" style="margin:6px 0 0;">
+        Devenez opérationnel : Télésecrétariat, assistanat virtuel, community management, téléopération, back-office,
+        mailing, prospection clients, outils professionnels et méthodes. Formation + accompagnement.
+      </p>
+      <div class="row">
+        <a class="btn" href="formation.html">🎓 Voir la formation</a>
+        <a class="btn primary" href="inscription.html">✅ S’inscrire</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge gold">Centre offshore</span>
+      <h3>Devis et mise en place rapide</h3>
+      <p class="lead" style="margin:6px 0 0;">
+        Pour entreprises nationales et internationales : centre offshore, service client, télévente, back-office, recouvrement,
+        gestion, contrôle qualité et reporting temps réel.
+      </p>
+      <div class="row">
+        <a class="btn primary" href="commandeoffshore.html">📄 Demander un devis</a>
+        <a class="btn" href="contactinternational.html">Contact</a>
+      </div>
+    </div>
+
+   
+
+    <div class="card">
+      <span class="badge red">Missions</span>
+      <h3>Publier / Postuler</h3>
+      <p class="lead" style="margin:6px 0 0;">
+        Publiez une mission, trouvez un prestataire, ou postulez aux opportunités.
+      </p>
+      <div class="row">
+        <a class="btn primary" href="https://portail.madawork.com/postermission.html" target="_blank" rel="noopener">📣 Publier mission</a>
+        <a class="btn" href="https://portail.madawork.com/offredemploi" target="_blank" rel="noopener">💼 Offres</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="badge red">Portail annonces</span>
+      <h3>Publier / Voir des annonces</h3>
+      <p class="lead" style="margin:6px 0 0;">
+        Visitez la place des annonces et opportunités : services, missions, offres, demandes, vente, location à Madagascar.
+      </p>
+      <div class="row">
+        <a class="btn primary" href="https://portail.madawork.com" target="_blank" rel="noopener">📣 Ouvrir le portail</a>
+        <a class="btn" href="https://portail.madawork.com" target="_blank" rel="noopener">➕ Publier une annonce</a>
+      </div>
+    </div>
+
+    
+        <a class="btn" href="services.html">📌 Services</a>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    © <span id="year"></span> Madawork.com — Offshore • BPO • Télétravail • Freelancing • Formation
+  </footer>
+</section>
+
+<!-- ✅ FLOAT BUTTONS -->
+<a class="float-wa" href="https://wa.me/261346697478" target="_blank" rel="noopener">💬 WhatsApp</a>
+<a class="float-profil" href="posteprofil.html">➕ Poster un profil</a>
+
+</div>
+
+<!-- ✅ JS -->
+<script>
+  // Footer year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // ✅ Slider auto + dots auto + clic dots
+  (function(){
+    const slider = document.getElementById("mwSlider");
+    if(!slider) return;
+
+    const slides = Array.from(slider.querySelectorAll(".slide"));
+    const dotsWrap = document.getElementById("mwDots");
+
+    let index = 0;
+    let timer = null;
+
+    // build dots
+    dotsWrap.innerHTML = "";
+    slides.forEach((_, i)=>{
+      const d = document.createElement("span");
+      d.className = "dot" + (i === 0 ? " active" : "");
+      d.addEventListener("click", ()=>{
+        go(i);
+        restart();
+      });
+      dotsWrap.appendChild(d);
+    });
+    const dots = Array.from(dotsWrap.querySelectorAll(".dot"));
+
+    function go(i){
+      slides[index].classList.remove("active");
+      dots[index].classList.remove("active");
+      index = i;
+      slides[index].classList.add("active");
+      dots[index].classList.add("active");
+    }
+
+    function next(){
+      go((index + 1) % slides.length);
+    }
+
+    function start(){
+      timer = setInterval(next, 4000);
+    }
+
+    function stop(){
+      if(timer) clearInterval(timer);
+      timer = null;
+    }
+
+    function restart(){
+      stop();
+      start();
+    }
+
+    // pause on hover
+    slider.addEventListener("mouseenter", stop);
+    slider.addEventListener("mouseleave", start);
+
+    start();
+  })();
+
+  // ✅ Activer le son sur la vidéo principale
+  // (Fonctionne sur mobile si l'utilisateur clique)
+  document.getElementById("btnSound")?.addEventListener("click", ()=>{
+    const iframe = document.getElementById("mwVideo");
+    if(!iframe) return;
+    const src = iframe.getAttribute("src") || "";
+    if(src.includes("mute=1")){
+      iframe.setAttribute("src", src.replace("mute=1","mute=0"));
+    }else{
+      iframe.setAttribute("src", src + "&mute=0");
+    }
+  });
+</script>
+
+</body>
+</html>

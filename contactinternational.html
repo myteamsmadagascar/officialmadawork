@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+
+  <!-- ✅ SEO -->
+  <title>Contact — Madawork.com | Demande de devis Offshore & BPO</title>
+  <meta name="description" content="Contactez Madawork.com pour une demande de devis : centre offshore, services BPO, support client, télévente, back-office, recouvrement éthique, pointage employés, marketing digital, site web. Réponse rapide." />
+  <link rel="canonical" href="https://madawork.com/contact.html" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- ✅ OG -->
+  <meta property="og:title" content="Contact — Madawork.com" />
+  <meta property="og:description" content="Demande de devis : Offshore, BPO, Télétravail & Services à Madagascar. Réponse rapide." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://madawork.com/contact.html" />
+  <meta property="og:image" content="https://madawork.com/images/couvertureportail.png" />
+
+  <link rel="icon" href="images/logomadawork.png">
+  <link rel="apple-touch-icon" href="images/logomadawork.png">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0b1220;
+      --muted:#5b667a;
+      --shadow:0 10px 26px rgba(17,24,39,.08);
+
+      --blue:#1e90ff;
+      --red:#ff2d55;
+
+      --softBlue:rgba(30,144,255,.12);
+      --softRed:rgba(255,45,85,.10);
+
+      --r:24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 10%, var(--softBlue), transparent 60%),
+        radial-gradient(900px 600px at 85% 10%, var(--softRed), transparent 60%),
+        var(--bg);
+      min-height:100vh;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1120px;margin:0 auto;padding:18px 14px 100px}
+
+    /* Header */
+    .top{
+      border:2px solid rgba(30,144,255,.32);
+      border-radius:var(--r);
+      background:rgba(255,255,255,.92);
+      box-shadow:var(--shadow);
+      padding:14px;
+      backdrop-filter:blur(10px);
+    }
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:56px;width:auto;display:block}
+    .tag{font-size:13px;color:var(--muted);font-weight:900;line-height:1.25}
+    .tag b{color:var(--text)}
+
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:950;
+      border:2px solid rgba(255,45,85,.22);
+      background:#fff;
+      box-shadow:0 10px 18px rgba(17,24,39,.05);
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+    .pill.blue{border-color:rgba(30,144,255,.32)}
+    .pill:hover{transform:translateY(-1px)}
+
+    /* Hero */
+    .hero{
+      margin-top:14px;
+      border-radius:var(--r);
+      border:2px solid rgba(30,144,255,.14);
+      background:rgba(255,255,255,.95);
+      box-shadow:var(--shadow);
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .hero:before{
+      content:"";
+      position:absolute; inset:-80px -80px auto auto;
+      width:320px;height:320px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, rgba(255,45,85,.18), transparent 60%);
+      pointer-events:none;
+    }
+    h1{margin:0 0 10px;font-size:26px;line-height:1.15}
+    .lead{margin:0;color:var(--muted);font-weight:850;line-height:1.65}
+    .chips{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+    .chip{
+      display:inline-flex;align-items:center;gap:8px;
+      padding:8px 10px;border-radius:999px;
+      font-weight:1000;font-size:12px;
+      background:#fff;border:2px solid rgba(17,24,39,.10);
+      box-shadow:0 10px 18px rgba(17,24,39,.04);
+    }
+    .chip .dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(180deg,var(--blue),var(--red))}
+
+    /* Layout */
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:12px;
+    }
+    @media(max-width:980px){.grid{grid-template-columns:1fr}}
+
+    .panel{
+      border-radius:var(--r);
+      border:2px solid rgba(30,144,255,.14);
+      background:rgba(255,255,255,.95);
+      box-shadow:var(--shadow);
+      padding:14px;
+      position:relative;
+      overflow:hidden;
+    }
+    .panel:before{
+      content:"";
+      position:absolute; inset:auto auto -90px -90px;
+      width:260px;height:260px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, rgba(30,144,255,.16), transparent 60%);
+      pointer-events:none;
+    }
+
+    h2{margin:0 0 8px;font-size:18px;font-weight:1100}
+    .sub{margin:0;color:var(--muted);font-weight:850;line-height:1.65}
+
+    /* Form */
+    form{margin-top:10px;display:grid;gap:10px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:720px){.row{grid-template-columns:1fr}}
+    label{font-weight:1000;font-size:12px;color:var(--text)}
+    input,select,textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:16px;
+      border:2px solid rgba(17,24,39,.10);
+      background:#fff;
+      font-weight:850;
+      outline:none;
+    }
+    textarea{min-height:130px;resize:vertical;line-height:1.5}
+    input:focus,select:focus,textarea:focus{
+      border-color:rgba(30,144,255,.42);
+      box-shadow:0 0 0 4px rgba(30,144,255,.12);
+    }
+    .hint{
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px dashed rgba(30,144,255,.35);
+      background:rgba(30,144,255,.06);
+      color:var(--muted);
+      font-weight:850;
+      font-size:13px;
+      line-height:1.55;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:13px 14px;border-radius:16px;
+      font-weight:1100;
+      border:2px solid rgba(30,144,255,.22);
+      background:#fff;
+      box-shadow:0 10px 22px rgba(17,24,39,.06);
+      transition:.15s ease;
+      cursor:pointer;
+    }
+    .btn.primary{background:#0b1220;color:#fff;border-color:rgba(11,18,32,.08)}
+    .btn:hover{transform:translateY(-1px)}
+    .actions{display:flex;gap:10px;flex-wrap:wrap}
+
+    /* Right side */
+    .box{
+      border-radius:18px;
+      padding:12px;
+      background:#fff;
+      border:2px solid rgba(17,24,39,.08);
+      box-shadow:0 10px 18px rgba(17,24,39,.04);
+      margin-top:10px;
+    }
+    .box b{font-weight:1100}
+    .box p{margin:6px 0 0;color:var(--muted);font-weight:850;line-height:1.55;font-size:13px}
+    ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-weight:850;line-height:1.7}
+    li{margin:3px 0}
+
+    .footer{margin-top:14px;text-align:center;color:var(--muted);font-size:12px;font-weight:900}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- ✅ HEADER -->
+    <div class="top">
+      <div class="bar">
+        <div class="brand">
+          <img src="images/logomadawork.png" alt="Madawork">
+          <div class="tag">
+            <b>Contact Madawork</b> — Demande de devis Offshore & BPO<br>
+            Entreprises <b>nationales</b> & <b>internationales</b>
+          </div>
+        </div>
+
+        <nav>
+          <a class="pill blue" href="index.html">Accueil</a>
+          <a class="pill blue" href="services.html">Services entreprise</a>
+          <a class="pill" href="packs.html">Packs Centre</a>
+          <a class="pill" href="gestion.html">Gestion</a>
+          <a class="pill blue" href="contact.html">Contact</a>
+          <a class="pill blue" href="https://portail.madawork.com" target="_blank" rel="noopener">Portail</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- ✅ HERO -->
+    <section class="hero">
+      <h1>Demande de devis / Mise en place rapide</h1>
+      <p class="lead">
+        Décrivez votre besoin : <strong>centre offshore</strong>, <strong>BPO</strong>, <strong>service client</strong>,
+        <strong>télévente</strong>, <strong>back-office</strong>, <strong>recouvrement éthique</strong>,
+        <strong>site web</strong>, <strong>design</strong>, <strong>pointage employés</strong>.
+        <br>Nous répondons avec une solution claire et une proposition structurée.
+      </p>
+
+      <div class="chips">
+        <span class="chip"><span class="dot"></span> Réponse rapide</span>
+        <span class="chip"><span class="dot"></span> Transparence</span>
+        <span class="chip"><span class="dot"></span> Qualité & supervision</span>
+        <span class="chip"><span class="dot"></span> Mission sur mesure</span>
+      </div>
+    </section>
+
+    <!-- ✅ GRID -->
+    <div class="grid">
+
+      <!-- ✅ FORM -->
+      <section class="panel">
+        <h2>Formulaire entreprise</h2>
+        <p class="sub">Remplissez en 2 minutes. Plus vous êtes précis, plus notre devis sera rapide et exact.</p>
+
+        <!-- ✅ IMPORTANT :
+             Ici vous pouvez remplacer action="#" par votre Google Form / FormSubmit / Apps Script endpoint.
+        -->
+        <form action="merci.html" method="GET">
+
+          <div class="row">
+            <div>
+              <label>Entreprise / Organisation *</label>
+              <input required name="entreprise" placeholder="Nom de votre entreprise" />
+            </div>
+            <div>
+              <label>Pays *</label>
+              <input required name="pays" placeholder="France, Canada, USA, Belgique..." />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Nom du contact *</label>
+              <input required name="nom" placeholder="Nom et prénom" />
+            </div>
+            <div>
+              <label>Email professionnel *</label>
+              <input required type="email" name="email" placeholder="ex : contact@entreprise.com" />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Téléphone / WhatsApp (optionnel)</label>
+              <input name="whatsapp" placeholder="+33..., +1..., +261..." />
+            </div>
+            <div>
+              <label>Canal préféré *</label>
+              <select required name="canal">
+                <option value="">Choisir...</option>
+                <option>Email</option>
+                <option>WhatsApp</option>
+                <option>Visio (Zoom / Google Meet)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Type de service demandé *</label>
+              <select required name="service">
+                <option value="">Choisir...</option>
+                <option>Centre offshore / équipe dédiée</option>
+                <option>Call center / Service client</option>
+                <option>Télévente / Qualification / RDV</option>
+                <option>Back-office / Data entry / CRM</option>
+                <option>Pack recouvrement (éthique)</option>
+                <option>Pack suivi employés (pointage)</option>
+                <option>Site web (statique / dynamique)</option>
+                <option>Visibilité : vidéo / design / catalogue</option>
+                <option>Automatisation / IA / Apps Script</option>
+                <option>Autre (précisez)</option>
+              </select>
+            </div>
+            <div>
+              <label>Urgence *</label>
+              <select required name="urgence">
+                <option value="">Choisir...</option>
+                <option>Immédiat (moins de 7 jours)</option>
+                <option>Moins de 30 jours</option>
+                <option>Planifié (1 à 3 mois)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Volume estimé</label>
+              <select name="volume">
+                <option value="">Optionnel</option>
+                <option>1 à 2 positions</option>
+                <option>3 à 5 positions</option>
+                <option>6 à 10 positions</option>
+                <option>11 à 20 positions</option>
+                <option>Plus de 20 positions</option>
+              </select>
+            </div>
+            <div>
+              <label>Horaires souhaités</label>
+              <input name="horaires" placeholder="Ex : 9h-17h (Paris), 24/7, horaires Canada..." />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Langues</label>
+              <input name="langues" placeholder="Français, Anglais, Espagnol..." />
+            </div>
+            <div>
+              <label>Budget (optionnel)</label>
+              <input name="budget" placeholder="Ex : budget mensuel estimé / ou sur devis" />
+            </div>
+          </div>
+
+          <div>
+            <label>Détails du besoin *</label>
+            <textarea required name="besoin" placeholder="Expliquez votre mission : objectifs, cible, pays, délais, outils utilisés, type de reporting souhaité..."></textarea>
+          </div>
+
+          <div class="hint">
+            🔒 Confidentialité : vos informations restent confidentielles.
+            Nous travaillons avec des équipes encadrées et des process de suivi qualité.
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" type="submit">📩 Envoyer la demande</button>
+            <a class="btn" href="packs.html">Voir nos packs</a>
+          </div>
+
+        </form>
+      </section>
+
+      <!-- ✅ RIGHT -->
+      <aside class="panel">
+        <h2>Ce que vous obtenez</h2>
+        <p class="sub">Une approche structurée, avec transparence et suivi réel.</p>
+
+        <div class="box">
+          <b>✅ Mise en place rapide</b>
+          <p>Après validation : équipe + scripts + outils + reporting. Démarrage possible très rapidement.</p>
+        </div>
+
+        <div class="box">
+          <b>📊 Transparence & reporting</b>
+          <p>Suivi des traitements en temps réel, reporting quotidien/hebdomadaire selon votre convenance.</p>
+        </div>
+
+        <div class="box">
+          <b>👥 Personnel qualifié & sélectionné</b>
+          <p>Profils testés, formés, simulation et grilles d’évaluation. Contrôleur qualité et supervision.</p>
+        </div>
+
+        <div class="box">
+          <b>🌍 Entreprises internationales</b>
+          <p>
+            Nous travaillons avec des entreprises nationales et internationales :
+            France, Europe, Canada, USA, Afrique, Océan Indien.
+          </p>
+        </div>
+
+        <div class="box">
+          <b>⚖️ Éthique</b>
+          <p>Nous ne traitons pas des opérations à caractère voyance, cartomancie ou érotique.</p>
+        </div>
+
+        <div class="box">
+          <b>📌 Vous préférez un devis offshore direct ?</b>
+          <p>
+            <a class="btn" style="margin-top:10px" href="https://portail.madawork.com/demandedevisoffshore" target="_blank" rel="noopener">
+              🏢 Formulaire centre offshore
+            </a>
+          </p>
+        </div>
+
+        <div class="box">
+          <b>👤 Centre dirigé par</b>
+          <p>
+            <a href="https://cv.madawork.com/naominisi" target="_blank" rel="noopener"><strong>cv.madawork.com/naominisi</strong></a>
+          </p>
+        </div>
+
+      </aside>
+    </div>
+
+    <div class="footer">© Madawork.com — Madagascar</div>
+  </div>
+</body>
+</html>

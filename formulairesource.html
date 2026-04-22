@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>MadaWork — Achat Source / Coordonnées (Marketplace)</title>
+  <meta name="description" content="Formulaire d’achat : source annonce ou coordonnées mission. Tarifs packs. MadaWork marketplace."/>
+  <meta name="theme-color" content="#1f4fd8"/>
+
+  <style>
+    :root{
+      --blue:#1f4fd8; --sky:#49c6ff; --red:#ff2d55;
+      --bg:#f5f7ff; --card:rgba(255,255,255,.92);
+      --text:#0b1220; --muted:rgba(11,18,32,.72);
+      --stroke:rgba(15,23,42,.12); --shadow:0 18px 70px rgba(0,0,0,.12);
+      --radius:24px;
+    }
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    body{
+      margin:0;color:var(--text);
+      background:
+        radial-gradient(900px 560px at 10% 0%, rgba(31,79,216,.13), transparent 60%),
+        radial-gradient(900px 560px at 90% 18%, rgba(255,45,85,.10), transparent 60%),
+        var(--bg);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:980px;margin:0 auto;padding:16px 14px 60px}
+
+    header{
+      display:flex;gap:12px;align-items:center;justify-content:space-between;
+      padding:14px;border:1px solid var(--stroke);border-radius:var(--radius);
+      background:rgba(255,255,255,.84);backdrop-filter:blur(10px);
+      box-shadow:var(--shadow);
+      position:sticky;top:10px;z-index:50;
+    }
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand img{height:46px;width:auto;display:block}
+    .brand h1{margin:0;font-size:15px;line-height:1.2}
+    .brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+    .right{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+    .cta{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:10px 14px;border-radius:999px;border:0;
+      background:linear-gradient(135deg,var(--blue),var(--sky));
+      color:#fff;font-weight:1000;
+      box-shadow:0 12px 26px rgba(31,79,216,.25);
+      white-space:nowrap;
+    }
+    .cta.secondary{
+      background:#fff;color:var(--text);
+      border:1px solid var(--stroke);
+      box-shadow:none;
+    }
+
+    .hero{
+      margin-top:14px;
+      padding:18px 16px;
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.78);
+      box-shadow:var(--shadow);
+    }
+    .hero h2{margin:0 0 6px;font-size:18px}
+    .hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+
+    .warning{
+      margin-top:12px;
+      padding:12px 12px;
+      border-radius:18px;
+      border:1px dashed rgba(255,45,85,.35);
+      background:rgba(255,255,255,.86);
+      color:var(--muted);
+      font-size:12.6px;
+      line-height:1.7;
+    }
+    .warning strong{color:var(--text)}
+
+    .prices{
+      margin-top:12px;
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:12px;
+    }
+    .price{
+      grid-column:span 6;
+      border:1px solid var(--stroke);
+      border-radius:22px;
+      background:rgba(255,255,255,.90);
+      box-shadow:0 10px 24px rgba(0,0,0,.08);
+      padding:14px;
+    }
+    .price h3{margin:0 0 6px;font-size:14px}
+    .price .p{margin:0;color:var(--muted);font-size:13px;line-height:1.65}
+    .price .amt{
+      display:inline-flex;margin-top:10px;
+      padding:8px 10px;border-radius:999px;
+      background:rgba(31,79,216,.10);
+      border:1px solid rgba(31,79,216,.18);
+      color:var(--blue);
+      font-weight:1000;
+      font-size:12px;
+    }
+
+    .card{
+      margin-top:12px;
+      padding:16px;
+      border-radius:var(--radius);
+      border:1px solid var(--stroke);
+      background:var(--card);
+      box-shadow:0 10px 26px rgba(0,0,0,.08);
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:12px;
+    }
+    .col-12{grid-column:span 12}
+    .col-6{grid-column:span 6}
+
+    label{display:block;font-size:12px;font-weight:1000;margin:0 0 6px}
+    .hint{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.55}
+    input, textarea, select{
+      width:100%;
+      border:1px solid var(--stroke);
+      border-radius:16px;
+      padding:12px 12px;
+      outline:none;
+      background:rgba(255,255,255,.92);
+      font-size:14px;
+    }
+    textarea{min-height:110px;resize:vertical}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+    .pill{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.92);
+      border-radius:999px;
+      padding:8px 10px;
+      font-size:12px;
+      color:var(--muted);
+      font-weight:1000;
+    }
+    .submitRow{
+      display:flex;gap:10px;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;margin-top:14px;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 14px;border-radius:999px;border:1px solid var(--stroke);
+      background:#fff;font-weight:1000;font-size:14px;cursor:pointer;
+    }
+    .btn.primary{
+      border:0;color:#fff;
+      background:linear-gradient(135deg,var(--red),#ff7aa2);
+      box-shadow:0 12px 28px rgba(255,45,85,.22);
+    }
+    footer{margin-top:16px;color:var(--muted);font-size:12px;text-align:center}
+
+    @media(max-width:980px){
+      header{flex-direction:column;align-items:stretch}
+      .right{justify-content:space-between}
+      .col-6{grid-column:span 12}
+      .price{grid-column:span 12}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="brand">
+        <img src="images/logogrand.png" alt="MadaWork" />
+        <div style="min-width:0">
+          <h1>Achat — Source / Coordonnées</h1>
+          <p>Marketplace Madawork • accès protégé • paiement + vérification</p>
+        </div>
+      </div>
+      <div class="right">
+        <a class="cta secondary" href="annoncemarche-1.html">← Retour annonces</a>
+        <a class="cta" href="#form">Faire la demande</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h2>Débloquer une source ou des coordonnées</h2>
+      <p>
+        Les informations sont protégées afin de limiter les abus.
+        <br/>Vous devez indiquer la référence d’annonce <strong>(MW-REC-xxxx)</strong>.
+      </p>
+
+      <div class="warning">
+        <strong>Important :</strong> les annonceurs sont de sources fiables.
+        <br/>Par contre, s’ils ne sont pas intéressés par vos offres,
+        <strong>merci de ne pas les harceler</strong>.
+      </div>
+    </section>
+
+    <!-- PRICES -->
+    <section class="prices" aria-label="Tarifs">
+      <div class="price">
+        <h3>Lien source d’une annonce</h3>
+        <p class="p">Vous devez chercher dans la plateforme.</p>
+        <span class="amt">5 000 Ar / source</span>
+      </div>
+
+      <div class="price">
+        <h3>Coordonnées annonce mission</h3>
+        <p class="p">Email et/ou téléphone selon disponibilité.</p>
+        <span class="amt">10 000 Ar / annonce</span>
+      </div>
+
+      <div class="price">
+        <h3>Pack sources (5 annonces)</h3>
+        <p class="p">Pour plusieurs références en une seule demande.</p>
+        <span class="amt">10 000 Ar</span>
+      </div>
+
+      <div class="price">
+        <h3>Pack coordonnées (5 annonces)</h3>
+        <p class="p">Pour plusieurs annonces (coordonnées protégées).</p>
+        <span class="amt">20 000 Ar</span>
+      </div>
+
+      <div class="price">
+        <h3>Pack coordonnées (10 annonces)</h3>
+        <p class="p">Coordonnées : email/téléphone selon la source.</p>
+        <span class="amt">35 000 Ar</span>
+      </div>
+
+      <div class="price">
+        <h3>Pack personnalisé</h3>
+        <p class="p">Besoin spécifique (plus de 10 annonces).</p>
+        <span class="amt">Sur demande</span>
+      </div>
+    </section>
+
+    <!-- FORM -->
+    <section class="card" id="form">
+      <form action="https://formsubmit.co/madawork.plateforme@gmail.com" method="POST" enctype="multipart/form-data">
+
+        <!-- CONFIG -->
+        <input type="hidden" name="_subject" value="Marketplace Madawork — Demande achat Source/Coordonnées">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="mercimarche.html">
+
+        <!-- Matricule demande -->
+        <input type="hidden" id="matricule" name="Matricule demande (auto)" value="">
+
+        <div class="grid">
+
+          <div class="col-12">
+            <div class="row">
+              <span class="pill" id="pillMatricule">Matricule : génération...</span>
+              <span class="pill">Accès protégé</span>
+              <span class="pill">Traitement après vérification</span>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <label>Nom *</label>
+            <input name="Nom" required placeholder="Votre nom"/>
+          </div>
+
+          <div class="col-6">
+            <label>Prénom *</label>
+            <input name="Prénom" required placeholder="Votre prénom"/>
+          </div>
+
+          <div class="col-6">
+            <label>Email *</label>
+            <input type="email" name="Email" required placeholder="exemple@gmail.com"/>
+          </div>
+
+          <div class="col-6">
+            <label>WhatsApp / Téléphone *</label>
+            <input name="WhatsApp" required placeholder="+261..."/>
+          </div>
+
+          <div class="col-6">
+            <label>Type de demande *</label>
+            <select id="typeDemande" name="Type de demande" required>
+              <option value="">Choisir…</option>
+              <option value="Lien source (5000 Ar)">Lien source (5 000 Ar / annonce)</option>
+              <option value="Coordonnées (10000 Ar)">Coordonnées (10 000 Ar / annonce)</option>
+              <option value="Pack source 5 annonces (10000 Ar)">Pack source 5 annonces (10 000 Ar)</option>
+              <option value="Pack coordonnées 5 annonces (20000 Ar)">Pack coordonnées 5 annonces (20 000 Ar)</option>
+              <option value="Pack coordonnées 10 annonces (35000 Ar)">Pack coordonnées 10 annonces (35 000 Ar)</option>
+              <option value="Pack personnalisé">Pack personnalisé</option>
+            </select>
+          </div>
+          
+          <div class="col-6">
+            <label>Mode de paiement*</label>
+            <select id="tel" name="Money mobile" required>
+              <option value="">Choisir…</option>
+              <option value="Vers Finiavana">Mvola 034 66 974 78</option>
+              <option value="Vers Finiavana">orange money 032 60 964 49</option>
+              <option value="Vers Finiavana">Airtel Money 033 29 430 07</option>
+            </select>
+          </div>
+
+          <div class="col-6">
+            <label>Nombre d’annonces *</label>
+            <select id="nbAnnonces" name="Nombre d’annonces" required>
+              <option value="">Choisir…</option>
+              <option>1</option>
+              <option>2</option>
+              <option>3</option>
+              <option>4</option>
+              <option>5</option>
+              <option>10</option>
+              <option>Plus</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label>Références annonces (obligatoire) *</label>
+            <p class="hint">
+              Exemple :
+              MW-REC-0006, MW-REC-0010, MW-REC-0012
+              <br/>Vous pouvez mettre plusieurs références séparées par virgule.
+            </p>
+            <textarea name="Références annonces" required placeholder="MW-REC-0006, MW-REC-0010, ..."></textarea>
+          </div>
+<div class="col-12">
+            <label>Références paiement (obligatoire) *</label>
+            <p class="hint">
+              Exemple :
+              ID OU REF PAIEMENT MONEY MOBILE 
+            </p>
+            <textarea name="Références TRANSACTION" required placeholder="MW-REC-0006, MW-REC-0010, ..."></textarea>
+          </div>
+          <div class="col-12">
+            <label>Message (optionnel)</label>
+            <textarea name="Message client" placeholder="Ex : urgent / je préfère email / je préfère WhatsApp..."></textarea>
+          </div>
+
+          <div class="col-12">
+            <label>Preuve de paiement (obligatoire) *</label>
+            <input name="Preuve paiement" type="file" accept="image/*,.pdf" required />
+            <p class="hint">Capture Orange Money / Airtel Money / Mvola ou reçu PDF.</p>
+          </div>
+
+          <div class="col-12">
+            <div class="submitRow">
+              Votre demande sera traitée dans les 24h à 48h ouvrées.
+              N'hésitez pas à nous contacter par WhatsApp 
+              <button class="btn primary" type="submit">Envoyer la demande</button>
+            </div>
+          </div>
+
+        </div>
+      </form>
+    </section>
+
+    <footer>© MadaWork — formulairesource.html</footer>
+
+  </div>
+
+  <script>
+    // Matricule auto : MW-SRC-YYYYMMDD-XXXX
+    function pad(n){ return (n<10 ? "0"+n : ""+n); }
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = pad(d.getMonth()+1);
+    const day = pad(d.getDate());
+    const rnd = Math.floor(1000 + Math.random()*9000);
+    const matricule = `MW-SRC-${y}${m}${day}-${rnd}`;
+    document.getElementById("matricule").value = matricule;
+    document.getElementById("pillMatricule").textContent = "Matricule : " + matricule;
+  </script>
+</body>
+</html>

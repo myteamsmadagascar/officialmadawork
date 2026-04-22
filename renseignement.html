@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Renseignements Formation — Madawork</title>
+  <meta name="description" content="Renseignements et conditions de la formation en ligne Freelancing & Télétravail : fin de formation, prérequis, attestation, formatrice." />
+  <link rel="icon" href="images/logomadawork.png" />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0b1220;
+      --muted:#5b667a;
+      --blue:#1e90ff;
+      --red:#ff2d55;
+      --gold:#d4af37;
+      --stroke:rgba(15,23,42,.12);
+      --shadow:0 14px 40px rgba(0,0,0,.10);
+      --r:24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 10%, rgba(212,175,55,.14), transparent 60%),
+        radial-gradient(900px 600px at 85% 10%, rgba(255,45,85,.09), transparent 60%),
+        radial-gradient(900px 600px at 50% 100%, rgba(30,144,255,.10), transparent 70%),
+        var(--bg);
+    }
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:980px;margin:auto;padding:18px 14px 70px}
+    header{
+      background:rgba(255,255,255,.96);
+      border-radius:var(--r);
+      border:2px solid rgba(212,175,55,.35);
+      box-shadow:var(--shadow);
+      padding:14px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      backdrop-filter: blur(10px);
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{height:64px;width:auto;display:block}
+    .brand .t{line-height:1.15}
+    .brand strong{display:block;font-size:15px;font-weight:1100}
+    .brand small{display:block;font-size:12px;color:var(--muted);font-weight:900}
+
+    .nav{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{
+      padding:10px 14px;border-radius:999px;
+      font-weight:1100;background:#fff;
+      border:2px solid rgba(212,175,55,.30);
+      box-shadow:0 10px 18px rgba(17,24,39,.05);
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+    .pill:hover{transform:translateY(-1px)}
+    .pill.blue{border-color:rgba(30,144,255,.32)}
+    .pill.red{border-color:rgba(255,45,85,.35)}
+
+    .hero{
+      margin-top:14px;
+      background:rgba(255,255,255,.96);
+      border-radius:var(--r);
+      border:2px solid rgba(212,175,55,.20);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    h1{margin:0 0 6px;font-size:26px}
+    .lead{margin:8px 0 0;color:var(--muted);font-weight:900;line-height:1.7}
+
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:12px;
+    }
+    .card{
+      background:#fff;
+      border-radius:22px;
+      border:2px solid rgba(212,175,55,.18);
+      box-shadow:0 10px 22px rgba(17,24,39,.06);
+      padding:14px;
+    }
+    .badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:1100;
+      background:#fff;
+      border:2px solid rgba(15,23,42,.12);
+      margin-bottom:8px;
+    }
+    .badge.gold{border-color:rgba(212,175,55,.50)}
+    .badge.blue{border-color:rgba(30,144,255,.35)}
+    .badge.red{border-color:rgba(255,45,85,.35)}
+    h2{margin:0 0 8px;font-size:18px}
+    ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-weight:900;line-height:1.7}
+    li{margin:6px 0}
+    .note{margin-top:10px;color:var(--muted);font-weight:900;line-height:1.7}
+
+    .cta{
+      margin-top:14px;
+      display:flex;gap:10px;flex-wrap:wrap;
+      align-items:center;justify-content:center;
+    }
+    .btn{
+      padding:12px 14px;border-radius:16px;
+      font-weight:1100;
+      border:2px solid rgba(212,175,55,.28);
+      background:#fff;
+      box-shadow:0 10px 22px rgba(17,24,39,.06);
+      transition:.15s ease;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:scale(.99)}
+    .btn.primary{background:#0b1220;color:#fff;border-color:#0b1220}
+    .btn.gold{
+      background:linear-gradient(135deg, rgba(212,175,55,.95), rgba(255,255,255,.85));
+      border:2px solid rgba(212,175,55,.55);
+      color:#0b1220;
+      font-weight:1200;
+      box-shadow:0 12px 28px rgba(212,175,55,.18), 0 0 18px rgba(212,175,55,.10);
+    }
+
+    footer{
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:1100;
+    }
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <img src="images/logomadawork.png" alt="Madawork">
+      <div class="t">
+        <strong>Renseignements — Formation en ligne</strong>
+        <small>Freelancing & Télétravail • Madawork.com</small>
+      </div>
+    </div>
+
+    <div class="nav">
+      <a class="pill blue" href="index.html">Accueil</a>
+      <a class="pill" href="formation.html">Page formation</a>
+      <a class="pill red" href="inscription.html">Inscription</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Renseignements essentiels</h1>
+    <p class="lead">
+      Cette page regroupe les informations importantes : fin de formation, prérequis, attestation, et présentation de la formatrice.
+    </p>
+
+    <div class="cta">
+      <a class="btn gold" href="formation.html">🎓 Voir la formation</a>
+      <a class="btn primary" href="inscription.html">✅ S’inscrire</a>
+    </div>
+  </section>
+
+  <section class="grid">
+
+    <article class="card">
+      <span class="badge gold">Fin de formation</span>
+      <h2>Vous entrez officiellement dans le secteur</h2>
+      <p class="note">
+        À l’issue de la formation, vous entrez officiellement dans le secteur et le réseau international des
+        <strong>freelancers qualifiés Malagasy</strong>.
+        Vous disposez d’une base solide pour <strong>proposer, livrer et facturer</strong> vos services en télétravail
+        avec une posture professionnelle.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="badge blue">Maîtrise minimum requise</span>
+      <h2>Prérequis</h2>
+      <ul>
+        <li><strong>Informatique de base</strong> (utiliser un PC, naviguer, gérer des fichiers)</li>
+        <li><strong>Français ou Anglais</strong> — niveau recommandé : <strong>14/20</strong> selon la langue et la clientèle ciblées</li>
+      </ul>
+      <p class="note">Si vous hésitez sur votre niveau, l’équipe vous guidera vers le pack le plus adapté.</p>
+    </article>
+
+    <article class="card">
+      <span class="badge red">Attestation</span>
+      <h2>Attestation de formation</h2>
+      <p class="note">
+        Une <strong>attestation de formation</strong> est délivrée à l’issue du parcours, selon l’assiduité et la réalisation
+        des exercices et livrables demandés.
+      </p>
+    </article>
+
+    <article class="card">
+      <span class="badge gold">Formatrice en ligne</span>
+      <h2>Naomi Nisi RASAMUEL</h2>
+      <ul>
+        <li><strong>16 années d’expérience</strong> dans le <strong>BPO Service</strong> & <strong>Call Center</strong></li>
+        <li><strong>Formatrice</strong> métiers du web — <strong>METFP</strong> (Ministère de l’Enseignement Technique et de la Formation Professionnelle)</li>
+        <li><strong>Fondatrice</strong> de la plateforme <strong>madawork.com</strong></li>
+        <li><strong>CEO</strong> : <strong>Madagascar Télétravail</strong></li>
+      </ul>
+      <p class="note">
+        Formation orientée terrain : méthode, pratique, livrables, vente de services et lancement autonome.
+      </p>
+    </article>
+
+  </section>
+
+  <footer>
+    © MADAWORK.COM — Formation en ligne Freelancing & Télétravail
+  </footer>
+
+</div>
+</body>
+</html>

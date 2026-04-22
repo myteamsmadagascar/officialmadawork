@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Inscription — Branche 3 Centre Offshore | Madawork</title>
+  <meta name="description" content="Inscription formation Centre Offshore : participants, planning, date démarrage, paiement, avance réservation, informations projet." />
+  <link rel="icon" href="images/logomadawork.png" />
+  <meta name="theme-color" content="#d4af37" />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0b1220;
+      --muted:#5b667a;
+      --blue:#1e90ff;
+      --red:#ff2d55;
+      --gold:#d4af37;
+      --softGold:rgba(212,175,55,.14);
+      --softBlue:rgba(30,144,255,.10);
+      --softRed:rgba(255,45,85,.09);
+      --shadow:0 14px 40px rgba(0,0,0,.10);
+      --stroke:rgba(15,23,42,.12);
+      --r:24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 10%, var(--softGold), transparent 60%),
+        radial-gradient(900px 600px at 85% 10%, var(--softRed), transparent 60%),
+        radial-gradient(900px 600px at 50% 100%, var(--softBlue), transparent 70%),
+        var(--bg);
+    }
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:980px;margin:auto;padding:18px 14px 120px}
+
+    header{
+      background:rgba(255,255,255,.96);
+      border-radius:var(--r);
+      border:2px solid rgba(212,175,55,.35);
+      box-shadow:var(--shadow);
+      padding:14px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      backdrop-filter: blur(10px);
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{height:66px;width:auto;display:block}
+    .brand strong{display:block;font-size:15px;font-weight:1100;line-height:1.12}
+    .brand small{display:block;font-size:12px;color:var(--muted);font-weight:900}
+
+    nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .pill{
+      padding:10px 14px;border-radius:999px;
+      font-weight:1100;background:#fff;
+      border:2px solid rgba(212,175,55,.30);
+      box-shadow:0 10px 18px rgba(17,24,39,.05);
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+    .pill:hover{transform:translateY(-1px)}
+    .pill.blue{border-color:rgba(30,144,255,.32)}
+    .pill.red{border-color:rgba(255,45,85,.35)}
+
+    .hero{
+      margin-top:14px;
+      background:rgba(255,255,255,.96);
+      border-radius:var(--r);
+      border:2px solid rgba(212,175,55,.20);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    h1{margin:0 0 8px;font-size:26px}
+    .lead{margin:8px 0 0;color:var(--muted);font-weight:900;line-height:1.75}
+
+    .section{
+      margin-top:14px;
+      background:#fff;
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      padding:16px;
+      border:2px solid rgba(212,175,55,.18);
+    }
+
+    .badge{
+      display:inline-block;
+      padding:6px 10px;border-radius:999px;
+      font-size:12px;font-weight:1100;
+      border:2px solid rgba(15,23,42,.12);
+      margin-bottom:10px;background:#fff;
+    }
+    .badge.gold{border-color:rgba(212,175,55,.55)}
+    .badge.blue{border-color:rgba(30,144,255,.35)}
+    .badge.red{border-color:rgba(255,45,85,.35)}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+    @media(max-width:820px){ .grid{grid-template-columns:1fr} }
+
+    label{
+      display:block;
+      font-weight:1100;
+      margin:0 0 6px;
+      font-size:13px;
+    }
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:16px;
+      border:2px solid rgba(15,23,42,.12);
+      font-weight:900;
+      outline:none;
+      background:#fff;
+    }
+    textarea{min-height:120px;resize:vertical}
+    input:focus, select:focus, textarea:focus{
+      border-color:rgba(30,144,255,.45);
+      box-shadow:0 0 0 5px rgba(30,144,255,.08);
+    }
+
+    .row{
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;
+      margin-top:12px;
+    }
+    .btn{
+      padding:12px 14px;border-radius:16px;
+      font-weight:1100;
+      border:2px solid rgba(212,175,55,.28);
+      background:#fff;
+      box-shadow:0 10px 22px rgba(17,24,39,.06);
+      transition:.15s ease;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:scale(.99)}
+    .btn.primary{background:#0b1220;color:#fff;border-color:#0b1220}
+    .btn.gold{
+      background:linear-gradient(135deg, rgba(212,175,55,.95), rgba(255,255,255,.86));
+      border:2px solid rgba(212,175,55,.55);
+      color:#0b1220;
+      font-weight:1200;
+      box-shadow:0 12px 28px rgba(212,175,55,.18), 0 0 18px rgba(212,175,55,.10);
+    }
+
+    .payBox{
+      margin-top:10px;
+      border-radius:18px;
+      border:2px dashed rgba(212,175,55,.45);
+      background:rgba(212,175,55,.08);
+      padding:12px;
+      font-weight:1000;
+      color:#0b1220;
+      line-height:1.7;
+    }
+
+    .calcBox{
+      margin-top:10px;
+      border-radius:18px;
+      border:2px solid rgba(30,144,255,.25);
+      background:rgba(30,144,255,.06);
+      padding:12px;
+      line-height:1.7;
+      font-weight:1100;
+      color:#0b1220;
+    }
+    .calcBox b{font-weight:1300}
+
+    .hint{
+      font-size:12px;
+      color:var(--muted);
+      font-weight:900;
+      margin-top:8px;
+      line-height:1.6;
+    }
+
+    footer{
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:1100;
+    }
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <img src="images/logomadawork.png" alt="Madawork">
+      <div>
+        <strong>Inscription — Branche 3</strong>
+        <small>Créer son centre offshore à Madagascar</small>
+      </div>
+    </div>
+
+    <nav>
+      <a class="pill blue" href="branche3.html">← Retour Branche 3</a>
+      <a class="pill" href="formation.html">Formations</a>
+      <a class="pill red" href="index.html">Accueil</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Formulaire d’inscription — Centre Offshore</h1>
+    <p class="lead">
+      Ce formulaire sert à analyser votre projet et organiser l’accompagnement.
+      Merci de remplir avec un maximum d’informations (même si vous êtes au début du projet).
+    </p>
+  </section>
+
+  <!-- FORM -->
+  <form class="section" id="form"
+        action="https://formsubmit.co/myteamsmadagascar@gmail.com"
+        method="POST">
+
+    <!-- FormSubmit options -->
+    <input type="hidden" name="_subject" value="INSCRIPTION — Branche 3 Centre Offshore (Madawork)">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_next" value="https://madawork.com/merci.html">
+
+    <span class="badge gold">Identité / contact</span>
+    <div class="grid">
+      <div>
+        <label>Nom & Prénom *</label>
+        <input name="Nom_Prenom" required placeholder="Ex : Rasoanaivo Jean" />
+      </div>
+      <div>
+        <label>Entreprise / Organisation (si applicable)</label>
+        <input name="Entreprise" placeholder="Nom de société / projet" />
+      </div>
+
+      <div>
+        <label>Email *</label>
+        <input type="email" name="Email" required placeholder="Ex : nom@gmail.com" />
+      </div>
+      <div>
+        <label>WhatsApp *</label>
+        <input name="WhatsApp" required placeholder="Ex : +26134xxxxxxx" />
+      </div>
+    </div>
+
+    <div class="row">
+      <button type="submit" class="btn primary">✅ Envoyer inscription</button>
+      <a class="btn" href="branche3.html">📘 Lire programme</a>
+    </div>
+    <div class="hint">
+      Après envoi, vous serez recontacté(e) pour validation + planification.
+    </div>
+
+    <div style="height:12px"></div>
+
+    <span class="badge blue">Organisation</span>
+    <div class="grid">
+      <div>
+        <label>Date de démarrage souhaitée *</label>
+        <input type="date" name="Date_Demarrage_Souhaitee" required />
+      </div>
+
+      <div>
+        <label>Créneaux horaires Zoom (au choix) *</label>
+        <select name="Creneaux_Horaires" required>
+          <option value="">— Choisir —</option>
+          <option>Matin (au choix)</option>
+          <option>Après-midi (au choix)</option>
+          <option>Soir (au choix)</option>
+          <option>19h - 20h</option>
+          <option>20h - 21h</option>
+          <option>21h - 22h</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Mode formation *</label>
+        <select name="Mode_Formation" required>
+          <option value="">— Choisir —</option>
+          <option>Individuel</option>
+          <option>Equipe (groupe)</option>
+          <option>Hybride (individuel + equipe)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Nombre de participants à former *</label>
+        <select name="Nombre_Participants" id="nb" required>
+          <option value="">— Choisir —</option>
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+          <option value="6">6</option>
+          <option value="7">7</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- CALCUL AUTO -->
+    <div class="calcBox">
+      <div>💰 <b>Prix formation :</b> <span id="prix">—</span></div>
+      <div>✅ <b>Avance réservation :</b> <span id="avanceTxt">—</span></div>
+      <div>📌 <b>Reste à payer :</b> <span id="reste">—</span></div>
+      <div style="margin-top:8px;font-size:12px;font-weight:1100;">
+        Durée : <b>1 mois</b> • Minimum avance réservation : <b>300 000 Ar</b>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:12px;">
+      <div>
+        <label>Avance réservation (min 300 000 Ar) *</label>
+        <input type="number" name="Avance_Reservation_Ar" id="avance"
+               min="300000" step="1000" value="300000" required />
+      </div>
+
+      <div>
+        <label>Mode de paiement *</label>
+        <select name="Mode_Paiement" required>
+          <option value="">— Choisir —</option>
+          <option>Mvola</option>
+          <option>Orange Money</option>
+          <option>Airtel Money</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Montant payé aujourd’hui (Ar) *</label>
+        <input type="number" name="Montant_Paye_Aujourd_hui_Ar" min="0" step="1000" required />
+      </div>
+
+      <div>
+        <label>Référence transaction / Capture (si disponible)</label>
+        <input name="Reference_Paiement" placeholder="Ex : Ref / ID transaction" />
+      </div>
+    </div>
+
+    <div class="payBox">
+      <strong>📲 Paiements Mobile Money vers Finiavana Naomi-NISI :</strong><br>
+      ✅ Mvola : <strong>034 66 974 78 </strong><br>
+      ✅ Orange Money : <strong>032 60 964 49</strong><br>
+      ✅ Airtel Money : <strong>033 29 430 07</strong>
+    </div>
+
+    <div style="height:12px"></div>
+
+    <span class="badge red">Votre projet offshore</span>
+    <div class="grid">
+
+      <div>
+        <label>Type de centre / activité *</label>
+        <select name="Type_Activite" required>
+          <option value="">— Choisir —</option>
+          <option>Centre offshore (création complète)</option>
+          <option>Centre offshore déjà existant (optimisation)</option>
+          <option>Service client / SAV</option>
+          <option>Télévente</option>
+          <option>Back-office</option>
+          <option>Standard externalisé</option>
+          <option>Recouvrement</option>
+          <option>Autre (préciser)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Secteur d’activité ciblé *</label>
+        <input name="Secteur_Activite" required placeholder="Ex : immobilier, santé, assurance, e-commerce, éducation..." />
+      </div>
+
+      <div>
+        <label>Avez-vous déjà un local professionnel ? *</label>
+        <select name="Local_Pro" required>
+          <option value="">— Choisir —</option>
+          <option>Oui</option>
+          <option>Non</option>
+          <option>En cours</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Si local : loué ou propriétaire ?</label>
+        <select name="Local_Loue_ou_Proprietaire">
+          <option value="">— Choisir —</option>
+          <option>Loué</option>
+          <option>Propriétaire</option>
+          <option>Non applicable</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Vous souhaitez employer : *</label>
+        <select name="Mode_Emploi" required>
+          <option value="">— Choisir —</option>
+          <option>Salariés uniquement</option>
+          <option>Freelances uniquement</option>
+          <option>Hybride (salariés + freelances)</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Nombre d’agents visés (approx.) *</label>
+        <input type="number" name="Nombre_Agents_Vises" min="1" max="500" required placeholder="Ex : 10" />
+      </div>
+
+    </div>
+
+    <div style="margin-top:12px;">
+      <label>Objectifs (max d’infos) *</label>
+      <textarea name="Objectifs" required placeholder="Ex : créer centre 20 postes, lancer télévente sur immobilier, livrer KPI, supervision, formation, process..."></textarea>
+    </div>
+
+    <div style="margin-top:12px;">
+      <label>Budget estimé / contraintes (optionnel)</label>
+      <textarea name="Budget_Contraintes" placeholder="Ex : budget pour local, matériels, salaires, outils, internet... contraintes etc."></textarea>
+    </div>
+
+    <div class="row">
+      <button type="submit" class="btn gold">✅ Finaliser l’inscription</button>
+      <a class="btn" href="commandeoffshore.html">📄 Demander devis</a>
+    </div>
+
+  </form>
+
+  <footer>
+    © MADAWORK.COM — Inscription Branche 3 Centre Offshore
+  </footer>
+
+</div>
+
+<script>
+  function formatAr(n){
+    try{ return new Intl.NumberFormat('fr-FR').format(n) + " Ar"; }
+    catch(e){ return n + " Ar"; }
+  }
+
+  // Prix : 2 000 000 Ar pour 1 à 3 participants, 3 000 000 Ar pour 4 à 7
+  function getPriceByParticipants(nb){
+    nb = parseInt(nb || "0", 10);
+    if(nb >= 1 && nb <= 3) return 2000000;
+    if(nb >= 4 && nb <= 7) return 3000000;
+    return 0;
+  }
+
+  const nbEl = document.getElementById('nb');
+  const avanceEl = document.getElementById('avance');
+  const prixEl = document.getElementById('prix');
+  const resteEl = document.getElementById('reste');
+  const avanceTxtEl = document.getElementById('avanceTxt');
+
+  function refreshCalc(){
+    const nb = nbEl.value;
+    const price = getPriceByParticipants(nb);
+    let avance = parseInt(avanceEl.value || "0", 10);
+
+    if(avance < 300000){ avance = 300000; avanceEl.value = 300000; }
+
+    const reste = Math.max(price - avance, 0);
+
+    prixEl.textContent = price ? formatAr(price) : "—";
+    avanceTxtEl.textContent = price ? formatAr(avance) : "—";
+    resteEl.textContent = price ? formatAr(reste) : "—";
+  }
+
+  nbEl.addEventListener('change', refreshCalc);
+  avanceEl.addEventListener('input', refreshCalc);
+  refreshCalc();
+</script>
+
+</body>
+</html>

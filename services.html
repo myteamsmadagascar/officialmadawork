@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Services entreprise — Madawork</title>
+
+  <link rel="icon" href="images/logomadawork.png">
+  <link rel="apple-touch-icon" href="images/logomadawork.png">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0b1220;
+      --muted:#5b667a;
+      --line:rgba(17,24,39,.10);
+      --shadow:0 10px 26px rgba(17,24,39,.08);
+
+      --blue:#1e90ff;
+      --red:#ff2d55;
+
+      --softBlue:rgba(30,144,255,.12);
+      --softRed:rgba(255,45,85,.10);
+
+      --r:24px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 10%, var(--softBlue), transparent 60%),
+        radial-gradient(900px 600px at 85% 10%, var(--softRed), transparent 60%),
+        var(--bg);
+      min-height:100vh;
+    }
+    a{color:inherit;text-decoration:none}
+
+    .wrap{max-width:1120px;margin:0 auto;padding:18px 14px 70px}
+
+    /* Header */
+    .top{
+      border:2px solid rgba(30,144,255,.32);
+      border-radius:var(--r);
+      background:rgba(255,255,255,.92);
+      box-shadow:var(--shadow);
+      padding:14px;
+      backdrop-filter:blur(10px);
+    }
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:40px;width:auto;display:block}
+    .tag{font-size:13px;color:var(--muted);font-weight:850;line-height:1.2}
+
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:950;
+      border:2px solid rgba(255,45,85,.22);
+      background:#fff;
+      box-shadow:0 10px 18px rgba(17,24,39,.05);
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+    .pill.blue{border-color:rgba(30,144,255,.32)}
+    .pill:hover{transform:translateY(-1px)}
+
+    /* Page title */
+    h1{margin:14px 0 8px;font-size:24px;line-height:1.15}
+    p{margin:0;color:var(--muted);font-weight:700;line-height:1.6}
+
+    /* Grid */
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+    }
+    @media(max-width:760px){.grid{grid-template-columns:1fr}}
+
+    .card{
+      border:2px solid rgba(30,144,255,.14);
+      border-radius:var(--r);
+      padding:14px;
+      background:rgba(255,255,255,.95);
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-60px -60px auto auto;
+      width:220px;height:220px;border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, rgba(255,45,85,.16), transparent 60%);
+      pointer-events:none;
+    }
+
+    /* Futuristic framed title */
+    .title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin:0 0 10px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:999px;
+      font-weight:950;
+      font-size:12px;
+      background:#fff;
+      border:2px solid rgba(17,24,39,.10);
+      box-shadow:0 10px 18px rgba(17,24,39,.04);
+      letter-spacing:.2px;
+    }
+    .badge .dot{
+      width:10px;height:10px;border-radius:50%;
+      background:linear-gradient(180deg,var(--blue),var(--red));
+    }
+
+    .card h2{
+      margin:0;
+      font-size:16px;
+      font-weight:950;
+    }
+
+    ul{
+      margin:0;
+      padding-left:18px;
+      color:var(--muted);
+      font-weight:750;
+      line-height:1.75;
+    }
+    li{margin:2px 0}
+
+    .hint{
+      margin-top:10px;
+      padding:10px 12px;
+      border-radius:16px;
+      border:1px dashed rgba(30,144,255,.35);
+      background:rgba(30,144,255,.06);
+      color:var(--muted);
+      font-weight:750;
+      font-size:13px;
+      line-height:1.55;
+    }
+
+    .bottom{
+      margin-top:16px;
+      border-radius:var(--r);
+      border:2px solid rgba(255,45,85,.14);
+      background:rgba(255,255,255,.95);
+      box-shadow:var(--shadow);
+      padding:14px;
+      text-align:center;
+    }
+    .slogan{
+      margin:0;
+      font-weight:950;
+      font-size:15px;
+      line-height:1.45;
+    }
+    .subSlogan{
+      margin:6px 0 0;
+      color:var(--muted);
+      font-weight:750;
+      line-height:1.55;
+      font-size:13px;
+    }
+    .actions{
+      margin-top:12px;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:12px 14px;border-radius:16px;
+      font-weight:950;
+      border:2px solid rgba(30,144,255,.22);
+      background:#fff;
+      box-shadow:0 10px 22px rgba(17,24,39,.06);
+      transition:.15s ease;
+    }
+    .btn.primary{background:#0b1220;color:#fff;border-color:rgba(11,18,32,.08)}
+    .btn:hover{transform:translateY(-1px)}
+
+    .footer{margin-top:14px;text-align:center;color:var(--muted);font-size:12px;font-weight:800}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="top">
+      <div class="bar">
+        <div class="brand">
+          <img src="images/logomadawork.png" alt="Madawork">
+          <div class="tag">Confiez-nous vos projets— Concentrez-vous sur votre cœur de métier</div>
+        </div>
+
+        <nav>
+          <a class="pill blue" href="index.html">Accueil</a>
+          <a class="pill blue" href="services.html">Services entreprise</a>
+          <a class="pill" href="packs.html">Pack visibilité</a>
+          <a class="pill" href="gestion.html">Gestion</a>
+          <a class="pill" href="inscription.html">Inscription</a>
+          <a class="pill blue" href="https://portail.madawork.com" target="_blank" rel="noopener">Portail</a>
+        </nav>
+      </div>
+    </div>
+
+    <h1>Services réalisables à distance</h1>
+    <p>Des prestations concrètes, livrables, et attendues par les entreprises. Nos services peuvent être proposés depuis le plateau ou en Homshoring par des freelancers professionnels ( ayant espace de travail dédié au Télétravail).</p>
+
+    <div class="grid">
+
+      <div class="card">
+        <div class="title">
+          <h2>Back-office</h2>
+          <span class="badge"><span class="dot"></span> Rapide & structuré</span>
+        </div>
+        <ul>
+          <li>Saisie & vérification — documents propres et clairs</li>
+          <li>Mise en forme (Word / Sheets / PDF) — rendu pro</li>
+          <li>Mise à jour de bases & CRM — données à jour</li>
+          <li>Classement, reporting & suivi — organisation fiable</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">
+          <h2>Assistanat virtuel</h2>
+          <span class="badge"><span class="dot"></span> Gain de temps</span>
+        </div>
+        <ul>
+          <li>Organisation & planning — priorités, agenda, rappels</li>
+          <li>Relances & suivi — clients, prospects, dossiers</li>
+          <li>Préparation de documents — mails, devis, tableaux</li>
+          <li>Coordination simple — exécution sans friction</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">
+          <h2>Community management</h2>
+          <span class="badge"><span class="dot"></span> Visibilité</span>
+        </div>
+        <ul>
+          <li>Calendrier éditorial — contenu régulier</li>
+          <li>Rédaction de posts — style adapté à la marque</li>
+          <li>Réponses messages / commentaires — réactivité</li>
+          <li>Veille & modération — image protégée</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">
+          <h2>Service client</h2>
+          <span class="badge"><span class="dot"></span> Satisfaction</span>
+        </div>
+        <ul>
+          <li>Réponse email / chat — ton pro, clair, rapide</li>
+          <li>Suivi tickets — traitement et priorisation</li>
+          <li>FAQ & scripts — cohérence et efficacité</li>
+          <li>Suivi satisfaction — fidélisation et retours</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">
+          <h2>Télésécrétariat</h2>
+          <span class="badge"><span class="dot"></span> Professionnel</span>
+        </div>
+        <ul>
+          <li>Accueil téléphonique — image sérieuse</li>
+          <li>Prise de RDV — agenda rempli</li>
+          <li>Qualification des demandes — tri intelligent</li>
+          <li>Compte rendu — infos synthétiques</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">
+          <h2>Mailing / prospection</h2>
+          <span class="badge"><span class="dot"></span> Conversion</span>
+        </div>
+        <ul>
+          <li>Listes & segmentation — ciblage propre</li>
+          <li>Rédaction d’emails — accroche + appel à l’action</li>
+          <li>Suivi des réponses — relances et organisation</li>
+          <li>Reporting — résultats lisibles</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">
+          <h2>E-commerce</h2>
+          <span class="badge"><span class="dot"></span> Ventes</span>
+        </div>
+        <ul>
+          <li>Fiches produits — texte vendeur + SEO</li>
+          <li>Support commandes — suivi et SAV</li>
+          <li>Service après-vente — réponses et solutions</li>
+          <li>Mise à jour catalogue — stock & prix à jour</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">
+          <h2>Tech / Data / IA</h2>
+          <span class="badge"><span class="dot"></span> Performance</span>
+        </div>
+        <ul>
+          <li>Développement web — landing pages, vitrine, intégration</li>
+          <li>Data engineering — nettoyage, structuration, dashboards</li>
+          <li>Automatisation Sheets / Apps Script — gain de temps</li>
+          <li>IA / LLM (ChatGPT) — prompts, templates, contenus, FAQ</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="title">
+          <h2>Autres</h2>
+          <span class="badge"><span class="dot"></span> Sur demande</span>
+        </div>
+        <ul>
+          <li>Transcription audio/vidéo + mise en forme (Word/PDF)</li>
+          <li>Mise en page pro — documents, dossiers, présentations</li>
+          <li>Traduction simple (selon besoin)</li>
+          <li>CV pro & lettre de motivation — version ATS</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="hint">
+      Astuce : Pour une demande précise (profil, mission, centre offshore, pack visibilité), utilisez la page contact.
+    </div>
+
+    <div class="bottom">
+      <p class="slogan">💎 Madawork — Des talents opérationnels. Des livrables propres. Des résultats.</p>
+      <p class="subSlogan">Vous décrivez votre besoin, nous vous répondons rapidement avec une solution claire.</p>
+
+      <div class="actions">
+        <a class="btn primary" href="contact.html">Faire une demande</a>
+        <a class="btn" href="index.html">← Retour à l’accueil</a>
+      </div>
+    </div>
+
+    <div class="footer">© Madawork — Madagascar</div>
+  </div>
+</body>
+</html>

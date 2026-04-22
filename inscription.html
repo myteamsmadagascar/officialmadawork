@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Inscription formation — MADAWORK</title>
+
+<style>
+:root{
+  --blue:#1f4fd8;
+  --red:#ff2d55;
+  --bg:#ffffff;
+  --soft:#f4f7ff;
+  --text:#0b1220;
+  --muted:#5b667a;
+  --radius:20px;
+  --shadow:0 12px 28px rgba(0,0,0,.08);
+}
+*{box-sizing:border-box;font-family:system-ui,Segoe UI,Arial}
+body{
+  margin:0;
+  background:
+    radial-gradient(700px 400px at 10% 0%, rgba(31,79,216,.12), transparent 60%),
+    radial-gradient(700px 400px at 90% 0%, rgba(255,45,85,.10), transparent 60%),
+    var(--bg);
+  color:var(--text);
+}
+.wrap{max-width:900px;margin:auto;padding:18px}
+header{
+  background:#fff;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+header img{height:40px}
+header .tag{font-size:13px;font-weight:700;color:var(--muted)}
+
+.card{
+  margin-top:16px;
+  background:#fff;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+}
+h1{margin:0 0 8px;font-size:22px}
+p{margin:0 0 14px;color:var(--muted);font-weight:650}
+
+form{display:grid;gap:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+
+label{font-size:13px;font-weight:800}
+input,select,textarea{
+  width:100%;
+  padding:12px;
+  border-radius:16px;
+  border:2px solid rgba(31,79,216,.18);
+  font-weight:650;
+  outline:none;
+}
+textarea{min-height:100px}
+
+.info{
+  background:var(--soft);
+  border-radius:16px;
+  padding:12px;
+  font-size:14px;
+  font-weight:700;
+  color:#1f2a3a;
+}
+
+.total{
+  background:#0b1220;
+  color:#fff;
+  border-radius:16px;
+  padding:14px;
+  font-weight:900;
+  text-align:center;
+}
+.total.alt{
+  background:linear-gradient(135deg,var(--blue),var(--red));
+}
+
+.btn{
+  padding:14px;
+  border-radius:18px;
+  border:none;
+  background:linear-gradient(135deg,var(--blue),var(--red));
+  color:#fff;
+  font-weight:950;
+  font-size:16px;
+  cursor:pointer;
+}
+.small{font-size:12px;color:var(--muted);font-weight:650}
+
+.promoStatus{
+  border-radius:14px;
+  padding:10px 12px;
+  font-weight:900;
+  font-size:13px;
+  display:none;
+}
+.promoStatus.ok{
+  display:block;
+  background:rgba(0,208,132,.12);
+  border:1.5px solid rgba(0,208,132,.35);
+  color:#066a46;
+}
+.promoStatus.bad{
+  display:block;
+  background:rgba(255,45,85,.10);
+  border:1.5px solid rgba(255,45,85,.25);
+  color:#8b1029;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header>
+  <img src="images/logomadawork.png" alt="MADAWORK">
+  <div class="tag">Inscription formation en ligne</div>
+</header>
+
+<div class="card">
+<h1>Formation Freelancing & Télétravail</h1>
+<p>Session actuellement ouverte – inscription en ligne</p>
+
+<div class="info">
+📅 <strong>Jours :</strong> Lundi • Mardi • Vendredi<br>
+⏰ <strong>Horaire :</strong> 19h à 20h<br>
+📍 <strong>Mode :</strong> 100 % en ligne<br>
+🎁 <strong>Promo :</strong> Code <b>madawork.com</b> = <b>-20 000 Ar</b> (valable avant le <b>19 janvier 2026</b>)
+</div>
+
+<form action="https://formsubmit.co/madawork.plateforme@gmail.com" method="POST">
+
+  <!-- FormSubmit -->
+  <input type="hidden" name="_captcha" value="false">
+  <input type="hidden" name="_subject" value="Nouvelle inscription formation MADAWORK">
+  <input type="hidden" name="_next" value="https://portail.madawork.com/merci.html">
+
+  <div class="row">
+    <div>
+      <label>Nom & prénom</label>
+      <input name="Nom_prenom" required>
+    </div>
+    <div>
+      <label>Email</label>
+      <input type="email" name="Email" required>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>WhatsApp / Téléphone</label>
+      <input name="Telephone" required placeholder="+261 …">
+    </div>
+    <div>
+      <label>Langue principale</label>
+      <select name="Langue" required>
+        <option value="">Choisir…</option>
+        <option>Français</option>
+        <option>Français + Malagasy</option>
+        <option>Français + Anglais</option>
+        <option>Français + Anglais + Malagasy</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
+      <label>Durée choisie</label>
+      <select name="Duree" id="duree" required>
+        <option value="">Choisir…</option>
+        <option value="1 mois - 160000">1 mois — 160 000 Ar</option>
+        <option value="2 mois - 240000">2 mois — 240 000 Ar</option>
+      </select>
+    </div>
+    <div>
+      <label>Montant payé aujourd’hui (Ar)</label>
+      <input type="number" name="Montant_paye" id="paye" required>
+    </div>
+  </div>
+
+  <!-- ✅ CODE PROMO -->
+  <div class="row">
+    <div>
+      <label>Code promo (optionnel)</label>
+      <input name="Code_promo" id="codepromo" placeholder="Ex : mada778">
+    </div>
+    <div>
+      <label>Réduction appliquée (Ar)</label>
+      <input name="Reduction" id="reduc" readonly value="0">
+    </div>
+  </div>
+
+  <div id="promoStatus" class="promoStatus"></div>
+
+  <div class="row">
+    <div>
+      <label>Reste à payer (calcul automatique)</label>
+      <input name="Reste_a_payer" id="reste" readonly>
+    </div>
+    <div>
+      <label>Moyen de paiement</label>
+      <select name="Paiement" required>
+        <option>Airtel Money – 033 29 430 07 vers Finiavana Naomi-NISI</option>
+        <option>MVola – 034 66 974 78 vers Finiavana Naomi Nisi</option>
+        <option>Orange Money – 032 60 964 49 vers Finiavana Naomi Nisi</option>
+      </select>
+    </div>
+  </div>
+
+  <label>Référence de paiement (si disponible)</label>
+  <input name="Reference_paiement">
+
+  <label>Vos objectifs après la formation</label>
+  <textarea name="Objectifs" required></textarea>
+
+  <div class="total" id="totalBox">Total formation : 0 Ar</div>
+  <div class="total alt" id="finalBox">Total à payer après réduction : 0 Ar</div>
+
+  <button class="btn" type="submit">Valider l’inscription & recevoir le reçu</button>
+
+  <div class="small">
+    Support WhatsApp : <strong>033 29 430 07</strong>
+  </div>
+
+</form>
+</div>
+</div>
+
+<script>
+const duree = document.getElementById("duree");
+const paye = document.getElementById("paye");
+const reste = document.getElementById("reste");
+const totalBox = document.getElementById("totalBox");
+
+const codepromo = document.getElementById("codepromo");
+const reduc = document.getElementById("reduc");
+const finalBox = document.getElementById("finalBox");
+const promoStatus = document.getElementById("promoStatus");
+
+// ✅ CONFIG PROMO
+const PROMO_CODE = "madawork.com";
+const PROMO_REDUCTION = 20000;
+// promo valable jusqu’au 19 janvier 2026 (inclus)
+const PROMO_END = new Date("2026-01-19T23:59:59");
+
+function getTotal(){
+  if(duree.value.includes("160000")) return 160000;
+  if(duree.value.includes("240000")) return 240000;
+  return 0;
+}
+
+function getReduction(){
+  const now = new Date();
+  const code = (codepromo.value || "").trim().toLowerCase();
+
+  if(!code) return 0;
+
+  if(code === PROMO_CODE && now <= PROMO_END){
+    return PROMO_REDUCTION;
+  }
+  return 0;
+}
+
+function updatePromoStatus(reduction){
+  const now = new Date();
+  const code = (codepromo.value || "").trim().toLowerCase();
+
+  promoStatus.className = "promoStatus";
+  promoStatus.style.display = "none";
+  promoStatus.innerText = "";
+
+  if(!code) return;
+
+  if(code === PROMO_CODE && now <= PROMO_END){
+    promoStatus.classList.add("ok");
+    promoStatus.style.display = "block";
+    promoStatus.innerText = "✅ Code promo valide : -20 000 Ar appliqués";
+    return;
+  }
+
+  if(code === PROMO_CODE && now > PROMO_END){
+    promoStatus.classList.add("bad");
+    promoStatus.style.display = "block";
+    promoStatus.innerText = "⛔ Code promo expiré (valable avant le 19 janvier 2026)";
+    return;
+  }
+
+  promoStatus.classList.add("bad");
+  promoStatus.style.display = "block";
+  promoStatus.innerText = "❌ Code promo invalide";
+}
+
+function calc(){
+  const total = getTotal();
+  const reduction = getReduction();
+
+  const totalFinal = Math.max(0, total - reduction);
+  const paid = parseInt(paye.value || 0);
+  const r = Math.max(0, totalFinal - paid);
+
+  reduc.value = reduction;
+  reste.value = r;
+
+  totalBox.innerText = "Total formation : " + total + " Ar";
+  finalBox.innerText = "Total à payer après réduction : " + totalFinal + " Ar";
+
+  updatePromoStatus(reduction);
+}
+
+duree.addEventListener("change", calc);
+paye.addEventListener("input", calc);
+codepromo.addEventListener("input", calc);
+
+window.addEventListener("DOMContentLoaded", calc);
+</script>
+
+</body>
+</html>

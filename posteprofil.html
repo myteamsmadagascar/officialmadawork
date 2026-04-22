@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deposer une annonce avec Pièce jointe sur– MadaWork</title>
+
+<style>
+:root{
+  --blue:#1f4fd8;
+  --red:#d8242a;
+  --bg:#f4f7ff;
+}
+
+*{box-sizing:border-box;font-family:system-ui,Segoe UI,Arial}
+body{margin:0;background:var(--bg);color:#111}
+
+/* HEADER */
+header{
+  background:#fff;
+  padding:14px;
+  text-align:center;
+  border-bottom:3px solid var(--blue);
+}
+header img{height:42px}
+
+/* CONTAINER */
+.main{
+  max-width:520px;
+  margin:20px auto;
+  background:#fff;
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+h1{
+  margin:0 0 8px;
+  font-size:22px;
+  text-align:center;
+}
+.subtitle{
+  text-align:center;
+  font-size:14px;
+  color:#555;
+  margin-bottom:20px;
+}
+
+/* FORM */
+label{
+  display:block;
+  margin-top:14px;
+  font-weight:700;
+  font-size:14px;
+}
+
+input, select, textarea{
+  width:100%;
+  margin-top:6px;
+  padding:12px;
+  border-radius:10px;
+  border:1.5px solid #ccc;
+  font-size:15px;
+}
+
+textarea{min-height:90px;resize:vertical}
+
+input:focus, select:focus, textarea:focus{
+  outline:none;
+  border-color:var(--blue);
+}
+
+/* BUTTON */
+.submit-btn{
+  margin-top:22px;
+  width:100%;
+  padding:14px;
+  border-radius:30px;
+  border:none;
+  background:linear-gradient(135deg,var(--blue),var(--red));
+  color:#fff;
+  font-size:16px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+/* INFO */
+.info{
+  margin-top:16px;
+  font-size:13px;
+  color:#666;
+  text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <img src="images/logo.png" alt="MadaWork">
+</header>
+
+<div class="main">
+  <h1>Deposer une annonce sur MadaWork</h1>
+  <div class="subtitle">
+    Emploi • Freelance • Vente • Location • Evenement • Formation • Missions  • Autres 
+  </div>
+
+  <form action="merci.html" method="post">
+
+    <label>Nom ou pseudo</label>
+    <input type="text" name="pseudo" placeholder="Ex : Rakoto Design" required>
+
+    <label>Email</label>
+    <input type="email" name="email" placeholder="exemple@email.com" required>
+
+    <label>Telephone / WhatsApp</label>
+    <input type="text" name="telephone" placeholder="034 00 000 00">
+
+    <label>Type de contenu</label>
+    <select name="type" required>
+      <option value="">Selectionner</option>
+      <option>Profil freelance</option>
+      <option>Offre emploi</option>
+      <option>Mission / Recherche</option>
+      <option>Centre offshore</option>
+      <option>Formation</option>
+      <option>Evenement / Publicite</option>
+      <option>A vendre</option>
+      <option>A louer</option>
+      <option>Petite annonce</option>
+    </select>
+
+    <label>Titre de l annonce</label>
+    <input type="text" name="titre" placeholder="Ex : Graphiste freelance / Voiture a vendre" required>
+
+    <label>Description</label>
+    <textarea name="description" placeholder="Details, informations utiles, conditions, localisation..."></textarea>
+
+    <label>Joindre des fichiers (photos,)</label>
+    <input type="file" multiple>
+    <label>Joindre des fichiers ( photos)</label>
+    <input type="file" multiple>
+    <label>Joindre des fichiers ( documents)</label>
+    <input type="file" multiple>
+    <label>Joindre des fichiers (video, audio)</label>
+    <input type="file" multiple>
+    
+    <label>Coordonnees visibles</label>
+    <select name="Coordonnees_visibles" required>
+      <option value="NON">NON (Standard)</option>
+      <option value="OUI">OUI (Bronze / Premium)</option>
+    </select>
+
+    <button class="submit-btn">Publier mon annonce</button>
+  </form>
+
+  <div class="info">
+    Les annonces sont verifiees avant publication.<br>
+    Les annonces avec photos sont uniquement accessibles aux Premium et Bronze.<br>
+    Besoin de visibilite ? On peut publier vos bannières, vidéo et photos sur le site.
+  </div>
+</div>
+<script src="retour.js"></script>
+</body>
+</html>

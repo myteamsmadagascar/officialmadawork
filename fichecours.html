@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Fiche d'inscription - Cours de francais | MadaWork</title>
+  <meta name="description" content="Fiche d'inscription cours de francais 100% en ligne MadaWork. Paiement Money Mobile + total automatique + reduction si paiement complet.">
+  <meta name="theme-color" content="#1f4fd8"/>
+  <link rel="icon" href="images/logomadawork.png"/>
+
+  <style>
+    :root{
+      --blue:#1f4fd8;
+      --red:#ff2d55;
+      --gold:#d4af37;
+      --text:#0b1220;
+      --muted:rgba(11,18,32,.72);
+      --stroke:rgba(15,23,42,.12);
+      --shadow:0 18px 55px rgba(0,0,0,.14);
+      --r:26px;
+      --bg:#f6f9ff;
+    }
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    body{
+      margin:0;color:var(--text);
+      background:
+        radial-gradient(900px 520px at 12% -10%, rgba(31,79,216,.20), transparent 60%),
+        radial-gradient(900px 520px at 92% 10%, rgba(255,45,85,.12), transparent 60%),
+        linear-gradient(180deg, #ffffff, var(--bg));
+    }
+    a{color:inherit;text-decoration:none}
+
+    header{
+      position:sticky;top:0;z-index:50;
+      background:rgba(255,255,255,.92);
+      backdrop-filter: blur(12px);
+      border-bottom:1px solid var(--stroke);
+    }
+    .topbar{
+      max-width:1100px;margin:0 auto;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:12px 14px;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:44px;width:auto}
+    .brand b{font-size:15px}
+    .brand span{font-size:12px;color:rgba(11,18,32,.65)}
+    .nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+    .btn{
+      padding:10px 12px;border-radius:16px;font-weight:1000;
+      border:1px solid var(--stroke);background:#fff;
+      display:inline-flex;align-items:center;justify-content:center;gap:8px;
+      box-shadow:0 12px 26px rgba(0,0,0,.06);
+      text-align:center;
+    }
+    .btnPrimary{
+      background:linear-gradient(90deg,var(--blue),var(--red));
+      color:#fff;border:0;
+      box-shadow:0 16px 40px rgba(31,79,216,.18);
+    }
+
+    .wrap{max-width:1100px;margin:0 auto;padding:16px 14px 90px}
+
+    .card{
+      background:rgba(255,255,255,.95);
+      border:1px solid var(--stroke);
+      border-radius:var(--r);
+      box-shadow:var(--shadow);
+      padding:16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:6px;
+      background:linear-gradient(90deg,var(--blue),var(--red),var(--gold));
+    }
+    h1{margin:0;font-size:26px;line-height:1.15}
+    .sub{margin:10px 0 0;color:var(--muted);font-size:15px;line-height:1.55}
+    .title2{margin:0 0 8px;font-size:18px;font-weight:1200}
+    .muted{color:var(--muted)}
+
+    /* FORM */
+    label{display:block;font-weight:1000;font-size:13px;margin:12px 0 6px}
+    input,select,textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:18px;
+      border:1px solid rgba(15,23,42,.16);
+      outline:none;background:#fff;
+      font-size:14px;
+    }
+    textarea{min-height:90px;resize:vertical}
+
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:720px){
+      .topbar{flex-direction:column;text-align:center;gap:10px}
+      .nav{justify-content:center}
+      .row{grid-template-columns:1fr}
+      .btn{border-radius:999px}
+    }
+
+    .note{
+      margin-top:10px;
+      padding:12px;border-radius:18px;
+      border:1px solid rgba(255,45,85,.18);
+      background:rgba(255,45,85,.06);
+      color:#0f1c3f;
+      font-size:14px;line-height:1.55;
+    }
+
+    .total{
+      margin-top:10px;
+      padding:12px;border-radius:18px;
+      border:1px solid rgba(212,175,55,.35);
+      background:linear-gradient(135deg, rgba(212,175,55,.12), rgba(31,79,216,.06));
+      font-size:18px;font-weight:1200;
+      display:flex;justify-content:space-between;gap:10px;align-items:center;
+    }
+
+    .ctaRow{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    .ctaRow .btn{min-width:210px}
+
+    footer{margin-top:16px;text-align:center;color:rgba(11,18,32,.55);font-size:12px}
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <img src="images/logomadawork.png" alt="MadaWork">
+      <div>
+        <b>Fiche d'inscription</b><br>
+        <span>Cours de francais 100% en ligne</span>
+      </div>
+    </div>
+
+    <div class="nav">
+      <a class="btn" href="coursfrancais.html">Retour cours</a>
+      <a class="btn" href="https://madawork.com/cours">Madawork.com/formation</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="card">
+    <h1>Inscription - Cours de francais</h1>
+    <p class="sub">
+      Remplissez le formulaire puis effectuez le paiement Money Mobile.
+      Total et reduction automatique selon votre choix.
+    </p>
+
+    <form action="https://formsubmit.co/madawork.plateforme@gmail.com" method="POST" enctype="multipart/form-data" id="frForm">
+
+      <!-- ✅ FORM SUBMIT OPTIONS -->
+      <input type="hidden" name="_subject" value="Inscription - Cours de francais (MadaWork)">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_captcha" value="false">
+
+      <!-- ✅ Redirection merci -->
+      <input type="hidden" name="_next" value="https://madawork.com/mercicours.html">
+
+      <!-- ✅ Hidden computed values -->
+      <input type="hidden" name="Total_a_payer" id="hiddenTotal">
+      <input type="hidden" name="Reduction_appliquee" id="hiddenReduc">
+      <input type="hidden" name="Reste_a_payer" id="hiddenRest">
+
+      <div class="row">
+        <div>
+          <label>Nom et prenom *</label>
+          <input required name="Nom_prenom" placeholder="Ex : Rakoto Jean">
+        </div>
+        <div>
+          <label>WhatsApp *</label>
+          <input required name="WhatsApp" placeholder="+261..." inputmode="tel">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Email (pour recevoir corrections) *</label>
+          <input required name="Email" placeholder="exemple@gmail.com" inputmode="email">
+        </div>
+        <div>
+          <label>Niveau choisi *</label>
+          <select required name="Niveau" id="niveau">
+            <option value="" selected disabled>Choisir</option>
+            <option value="Francais avance (2 mois)">Francais avance (2 mois)</option>
+            <option value="Francais debutant (3 mois)">Francais debutant (3 mois)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Mode de paiement *</label>
+          <select required name="Mode_paiement" id="modePay">
+            <option value="" selected disabled>Choisir</option>
+            <option value="Mensuel (paiement par mois)">Mensuel (paiement par mois)</option>
+            <option value="Total (paiement complet)">Total (paiement complet)</option>
+          </select>
+        </div>
+        <div>
+          <label>Audio (optionnel)</label>
+          <input type="file" name="Audio" accept="audio/*">
+        </div>
+      </div>
+
+      <div class="note">
+        <b>Money Mobile - Destinataire :</b> Finiavana Naomi-NISI <br>
+        <b>Airtel Money :</b> 033 29 430 07 <br>
+        <b>Orange Money :</b> 032 60 964 49 <br>
+        <b>MVola :</b> 034 66 974 78
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Numero Money utilise *</label>
+          <select required name="Numero_money_utilise">
+            <option value="" selected disabled>Choisir</option>
+            <option value="Airtel Money - 033 29 430 07 (Finiavana Naomi-NISI)">Airtel Money - 033 29 430 07</option>
+            <option value="Orange Money - 032 60 964 49 (Finiavana Naomi-NISI)">Orange Money - 032 60 964 49</option>
+            <option value="MVola - 034 66 974 78 (Finiavana Naomi-NISI)">MVola - 034 66 974 78</option>
+          </select>
+        </div>
+        <div>
+          <label>Reference paiement / ID *</label>
+          <input required name="Reference_ID" placeholder="Ex : 08754">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Montant envoye ce jour (Ar)</label>
+          <input name="Montant_envoye" id="sent" inputmode="numeric" placeholder="Ex : 50 000">
+        </div>
+        <div>
+          <label>Commentaire (optionnel)</label>
+          <input name="Commentaire" placeholder="Ex : Paiement 1er mois / total...">
+        </div>
+      </div>
+
+      <div class="total">
+        <span>Total a payer</span>
+        <b id="totalTxt">--</b>
+      </div>
+
+      <div class="total" style="margin-top:10px">
+        <span>Reste a payer</span>
+        <b id="restTxt">--</b>
+      </div>
+
+      <div class="ctaRow">
+        <button class="btn btnPrimary" type="submit">Valider / Envoyer</button>
+        <button class="btn" type="reset">Reinitialiser</button>
+      </div>
+
+      <div class="muted" style="margin-top:10px;font-size:12px">
+        Reduction automatique si paiement complet :
+        debutant -30 000 Ar / avance -15 000 Ar.
+      </div>
+
+    </form>
+  </section>
+
+  <footer>© <span id="year"></span> MadaWork</footer>
+</main>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const niveauEl = document.getElementById("niveau");
+  const modePayEl = document.getElementById("modePay");
+  const sentEl = document.getElementById("sent");
+
+  const totalTxt = document.getElementById("totalTxt");
+  const restTxt = document.getElementById("restTxt");
+
+  const hiddenTotal = document.getElementById("hiddenTotal");
+  const hiddenReduc = document.getElementById("hiddenReduc");
+  const hiddenRest  = document.getElementById("hiddenRest");
+
+  function cleanNumber(str){
+    return (str || "").toString().replace(/[^0-9]/g,"");
+  }
+  function fmt(n){
+    n = Number(n||0);
+    return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g," ") + " Ar";
+  }
+
+  function computeTotal(){
+    const niveau = niveauEl.value;
+    const mode = modePayEl.value;
+    if(!niveau || !mode) return {total:0, reduc:0};
+
+    const droit = 10000;
+
+    // avance
+    if(niveau.includes("avance")){
+      const mensualite = 40000;
+      const mois = 2;
+      const totalMensuel = mensualite + droit;
+      const totalComplet = mensualite*mois + droit;
+      const reduc = (mode.includes("Total")) ? 15000 : 0;
+      return { total: mode.includes("Total") ? (totalComplet - reduc) : totalMensuel, reduc };
+    }
+
+    // debutant
+    const mensualite = 70000;
+    const mois = 3;
+    const totalMensuel = mensualite + droit;
+    const totalComplet = mensualite*mois + droit;
+    const reduc = (mode.includes("Total")) ? 30000 : 0;
+    return { total: mode.includes("Total") ? (totalComplet - reduc) : totalMensuel, reduc };
+  }
+
+  function updateCalc(){
+    const {total, reduc} = computeTotal();
+
+    if(total <= 0){
+      totalTxt.textContent = "--";
+      restTxt.textContent = "--";
+      hiddenTotal.value = "";
+      hiddenReduc.value = "";
+      hiddenRest.value = "";
+      return;
+    }
+
+    totalTxt.textContent = fmt(total);
+    hiddenTotal.value = total;
+    hiddenReduc.value = reduc ? ("-" + reduc + " Ar") : "0";
+
+    const sent = Number(cleanNumber(sentEl.value || "0")) || 0;
+    const rest = Math.max(total - sent, 0);
+
+    restTxt.textContent = fmt(rest);
+    hiddenRest.value = rest;
+  }
+
+  niveauEl.addEventListener("change", updateCalc);
+  modePayEl.addEventListener("change", updateCalc);
+  sentEl.addEventListener("input", updateCalc);
+
+  updateCalc();
+</script>
+
+</body>
+</html>

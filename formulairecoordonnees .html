@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>MadaWork — Créer profil qualifié</title>
+  <meta name="description" content="Créer un profil qualifié Madawork : photo + coordonnées + CV + validation + paiement."/>
+  <meta name="theme-color" content="#1f4fd8"/>
+
+  <style>
+    :root{
+      --blue:#1f4fd8; --sky:#49c6ff; --red:#ff2d55;
+      --bg:#f5f7ff; --card:rgba(255,255,255,.92);
+      --text:#0b1220; --muted:rgba(11,18,32,.72);
+      --stroke:rgba(15,23,42,.12); --shadow:0 18px 70px rgba(0,0,0,.12);
+      --radius:24px;
+    }
+    *{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    body{
+      margin:0;color:var(--text);
+      background:
+        radial-gradient(900px 560px at 10% 0%, rgba(31,79,216,.13), transparent 60%),
+        radial-gradient(900px 560px at 90% 18%, rgba(255,45,85,.10), transparent 60%),
+        var(--bg);
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:1050px;margin:0 auto;padding:16px 14px 60px}
+
+    header{
+      display:flex;gap:12px;align-items:center;justify-content:space-between;
+      padding:14px;border:1px solid var(--stroke);border-radius:var(--radius);
+      background:rgba(255,255,255,.84);backdrop-filter:blur(10px);
+      box-shadow:var(--shadow);
+      position:sticky;top:10px;z-index:50;
+    }
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand img{height:46px;width:auto;display:block}
+    .brand h1{margin:0;font-size:15px;line-height:1.2}
+    .brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+    .right{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+
+    .cta{
+      display:inline-flex;align-items:center;justify-content:center;
+      padding:10px 14px;border-radius:999px;border:0;
+      background:linear-gradient(135deg,var(--blue),var(--sky));
+      color:#fff;font-weight:1000;
+      box-shadow:0 12px 26px rgba(31,79,216,.25);
+      white-space:nowrap;
+    }
+    .cta.secondary{
+      background:#fff;color:var(--text);
+      border:1px solid var(--stroke);
+      box-shadow:none;
+    }
+
+    .hero{
+      margin-top:14px;
+      padding:18px 16px;
+      border:1px solid var(--stroke);
+      border-radius:var(--radius);
+      background:rgba(255,255,255,.78);
+      box-shadow:var(--shadow);
+    }
+    .hero h2{margin:0 0 6px;font-size:18px}
+    .hero p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
+
+    .alert{
+      margin-top:12px;
+      border-radius:18px;
+      padding:12px 12px;
+      border:1px dashed rgba(255,45,85,.35);
+      background:rgba(255,255,255,.86);
+      color:var(--muted);
+      font-size:12.6px;
+      line-height:1.7;
+    }
+    .alert strong{color:var(--text)}
+
+    /* Paiement */
+    .payBox{
+      margin-top:12px;
+      padding:14px;
+      border-radius:22px;
+      border:1px solid rgba(31,79,216,.18);
+      background:rgba(255,255,255,.92);
+      box-shadow:0 10px 24px rgba(0,0,0,.06);
+    }
+    .payBox h3{margin:0 0 8px;font-size:14.5px}
+    .payBox p{margin:0;color:var(--muted);font-size:12.8px;line-height:1.65}
+    .payList{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+    .payItem{
+      display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+      border:1px solid var(--stroke);border-radius:18px;padding:10px 12px;background:#fff;
+      font-weight:1000;
+    }
+    .payItem small{font-weight:900;color:var(--muted)}
+    .copyBtn{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.96);
+      border-radius:999px;
+      padding:8px 10px;
+      cursor:pointer;
+      font-weight:1000;
+      font-size:12px;
+      white-space:nowrap;
+    }
+
+    .card{
+      margin-top:12px;
+      padding:16px;
+      border-radius:var(--radius);
+      border:1px solid var(--stroke);
+      background:var(--card);
+      box-shadow:0 10px 26px rgba(0,0,0,.08);
+    }
+
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:12px}
+    .col-12{grid-column:span 12}
+    .col-6{grid-column:span 6}
+
+    label{display:block;font-size:12px;font-weight:1000;margin:0 0 6px}
+    .hint{margin:0 0 10px;color:var(--muted);font-size:12.5px;line-height:1.55}
+    input, textarea, select{
+      width:100%;
+      border:1px solid var(--stroke);
+      border-radius:16px;
+      padding:12px 12px;
+      outline:none;
+      background:rgba(255,255,255,.92);
+      font-size:14px;
+    }
+    textarea{min-height:110px;resize:vertical}
+
+    .check{
+      display:flex;gap:10px;align-items:flex-start;
+      padding:12px;border-radius:18px;border:1px solid var(--stroke);
+      background:rgba(255,255,255,.78);
+    }
+    .check input{width:18px;height:18px;margin-top:2px}
+    .check b{font-weight:1000;color:var(--text)}
+    .check p{margin:0;color:var(--muted);font-size:12.5px;line-height:1.6}
+
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+    .pill{
+      border:1px solid var(--stroke);
+      background:rgba(255,255,255,.92);
+      border-radius:999px;
+      padding:8px 10px;
+      font-size:12px;
+      color:var(--muted);
+      font-weight:1000;
+    }
+
+    .submitRow{
+      display:flex;gap:10px;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;margin-top:14px;
+    }
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 14px;border-radius:999px;border:1px solid var(--stroke);
+      background:#fff;font-weight:1000;font-size:14px;cursor:pointer;
+      text-decoration:none;
+    }
+    .btn.primary{
+      border:0;color:#fff;
+      background:linear-gradient(135deg,var(--red),#ff7aa2);
+      box-shadow:0 12px 28px rgba(255,45,85,.22);
+    }
+
+    footer{margin-top:16px;color:var(--muted);font-size:12px;text-align:center}
+
+    @media(max-width:980px){
+      header{flex-direction:column;align-items:stretch}
+      .right{justify-content:space-between}
+      .col-6{grid-column:span 12}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header>
+      <div class="brand">
+        <img src="images/logogrand.png" alt="MadaWork"/>
+        <div style="min-width:0">
+          <h1>Créer profil qualifié — MadaWork</h1>
+          <p>Accès réservé • Validation profil • Matricule automatique</p>
+        </div>
+      </div>
+      <div class="right">
+        <a class="cta secondary" href="annoncemarche-1.html">← Retour annonces</a>
+        <a class="cta" href="#form">Créer mon profil</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h2>Inscription profil qualifié</h2>
+      <p>
+        Les personnes qualifiées peuvent rejoindre la plateforme.
+        <br/>Les coordonnées et profils sont vérifiés pour éviter les abus.
+      </p>
+
+      <div class="alert">
+        <strong>Rappel :</strong> Vrai nom, vraie photo et vraies coordonnées exigés.
+        <br/>Madawork se réserve le droit de retirer un profil en cas de réclamation client,
+        et de demander une remise à niveau + test avant réintégration.
+      </div>
+
+      <!-- ✅ Paiement -->
+      <div class="payBox">
+        <h3>Paiement (pour validation du profil)</h3>
+        <p>
+          Effectuez le paiement, puis joignez la <strong>preuve de paiement</strong> dans le formulaire.
+          <br/>Nom bénéficiaire : <strong>Finiavana Naomi NISI</strong>
+        </p>
+
+        <ul class="payList">
+          <li class="payItem">
+            <div>
+              <div>034 66 974 78</div>
+              <small>Finiavana Naomi-NISI</small>
+            </div>
+            <button type="button" class="copyBtn" onclick="copyPay('0346697478')">Copier</button>
+          </li>
+
+          <li class="payItem">
+            <div>
+              <div>033 29 430 07</div>
+              <small>Finiavana Naomi Nisi</small>
+            </div>
+            <button type="button" class="copyBtn" onclick="copyPay('0332943007')">Copier</button>
+          </li>
+
+          <li class="payItem">
+            <div>
+              <div>032 60 964 49</div>
+              <small>Finiavana Naomi Nisi</small>
+            </div>
+            <button type="button" class="copyBtn" onclick="copyPay('0326096449')">Copier</button>
+          </li>
+        </ul>
+
+        <p class="hint" style="margin-top:10px">
+          Astuce : dans le motif, indiquez <strong>“Profil Madawork + votre Nom”</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="card" id="form">
+      <form action="https://formsubmit.co/madawork.plateforme@gmail.com" method="POST" enctype="multipart/form-data">
+
+        <!-- ✅ CONFIG FORMSUBMIT -->
+        <input type="hidden" name="_subject" value="Nouvelle candidature PRO — Profil qualifié Madawork">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="mercimarche.html">
+
+        <!-- MATRICULE (JS) -->
+        <input type="hidden" id="matricule" name="Matricule (auto)" value="">
+
+        <div class="grid">
+
+          <div class="col-12">
+            <div class="row">
+              <span class="pill" id="pillMatricule">Matricule : génération...</span>
+              <span class="pill">Profil qualifié</span>
+              <span class="pill">Coordonnées vérifiées</span>
+            </div>
+          </div>
+
+          <div class="col-6">
+            <label>Nom (vrai nom) *</label>
+            <input name="Nom" required placeholder="Ex : Rakoto"/>
+          </div>
+
+          <div class="col-6">
+            <label>Prénom *</label>
+            <input name="Prénom" required placeholder="Ex : Aina"/>
+          </div>
+
+          <div class="col-6">
+            <label>Email professionnel *</label>
+            <input name="Email" type="email" required placeholder="exemple@gmail.com"/>
+          </div>
+
+          <div class="col-6">
+            <label>WhatsApp / Téléphone *</label>
+            <input name="WhatsApp" required placeholder="+261..."/>
+          </div>
+
+          <div class="col-12">
+            <label>Ville / Pays *</label>
+            <input name="Ville / Pays" required placeholder="Antsirabe / Madagascar"/>
+          </div>
+
+          <div class="col-6">
+            <label>Spécialité principale *</label>
+            <select name="Spécialité principale" required>
+              <option value="">Choisir…</option>
+              <option>Assistant(e) Virtuel(le)</option>
+              <option>Télésecrétariat</option>
+              <option>Téléopération / Télévente</option>
+              <option>Support client / SAV</option>
+              <option>Back-office / Data</option>
+              <option>Gestion agenda / RDV</option>
+              <option>Autre</option>
+            </select>
+          </div>
+
+          <div class="col-6">
+            <label>Niveau d'expérience *</label>
+            <select name="Expérience" required>
+              <option value="">Choisir…</option>
+              <option>Débutant motivé (formation en cours)</option>
+              <option>1 à 2 ans</option>
+              <option>3 à 5 ans</option>
+              <option>5 ans et +</option>
+            </select>
+          </div>
+
+          <div class="col-6">
+            <label>Langues *</label>
+            <input name="Langues" required placeholder="Français, Anglais..."/>
+          </div>
+
+          <div class="col-6">
+            <label>Disponibilité *</label>
+            <select name="Disponibilité" required>
+              <option value="">Choisir…</option>
+              <option>Temps plein</option>
+              <option>Temps partiel</option>
+              <option>Soir / Week-end</option>
+              <option>À définir</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label>Présentation / Pitch *</label>
+            <p class="hint">Décrivez vos missions, outils, compétences, résultats et secteurs (en 5-10 lignes).</p>
+            <textarea name="Présentation" required placeholder="Ex : Assistante virtuelle spécialisée RDV, support client, emails, CRM..."></textarea>
+          </div>
+
+          <div class="col-6">
+            <label>Photo professionnelle (visage clair) *</label>
+            <input name="Photo pro" type="file" accept="image/*" required />
+          </div>
+
+          <div class="col-6">
+            <label>Pièce d'identité (CIN / passeport) *</label>
+            <input name="Pièce identité" type="file" accept="image/*,.pdf" required />
+          </div>
+
+          <div class="col-6">
+            <label>CV (PDF) *</label>
+            <input name="CV" type="file" accept=".pdf" required />
+          </div>
+
+          <div class="col-6">
+            <label>Preuve de paiement (obligatoire) *</label>
+            <input name="Preuve paiement" type="file" accept="image/*,.pdf" required />
+          </div>
+
+          <div class="col-12">
+            <label>Photos / preuves (optionnel)</label>
+            <input name="Photos preuves" type="file" accept="image/*,.pdf" multiple />
+          </div>
+
+          <div class="col-12">
+            <div class="check">
+              <input type="checkbox" name="Engagement véracité" required />
+              <div>
+                <p><b>Je confirme que mon nom, ma photo et mes coordonnées sont réels.</b></p>
+                <p>Je comprends qu’un faux profil entraîne un refus immédiat et/ou suppression de la plateforme.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="check">
+              <input type="checkbox" name="Responsabilité entente client" required />
+              <div>
+                <p><b>Je suis responsable de mes ententes avec les clients si Madawork n’est pas mon donneur d’ordre.</b></p>
+                <p>Madawork agit comme plateforme de mise en relation et peut vérifier la qualité avant publication.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12">
+            <div class="submitRow">
+              <span class="pill">Envoi vers : madawork.plateforme@gmail.com</span>
+              <button class="btn primary" type="submit">Envoyer candidature</button>
+            </div>
+          </div>
+
+        </div>
+      </form>
+    </section>
+
+    <footer>© MadaWork — formulairecoordonnees.html</footer>
+
+  </div>
+
+  <script>
+    // Matricule auto : MW-PRO-YYYYMMDD-XXXX
+    function pad(n){ return (n<10 ? "0"+n : ""+n); }
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = pad(d.getMonth()+1);
+    const day = pad(d.getDate());
+    const rnd = Math.floor(1000 + Math.random()*9000);
+    const matricule = `MW-PRO-${y}${m}${day}-${rnd}`;
+    document.getElementById("matricule").value = matricule;
+    document.getElementById("pillMatricule").textContent = "Matricule : " + matricule;
+
+    function copyPay(num){
+      navigator.clipboard.writeText(num)
+        .then(()=>alert("Numéro copié : " + num))
+        .catch(()=>prompt("Copiez le numéro :", num));
+    }
+  </script>
+</body>
+</html>

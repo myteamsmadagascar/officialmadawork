@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Madawork — Formations</title>
+  <meta name="description" content="Formations en ligne : Freelancing & Télétravail, Entrepreneur du web, Création centre offshore à Madagascar." />
+  <link rel="icon" href="images/logomadawork.png" />
+  <meta name="theme-color" content="#1e90ff" />
+
+  <style>
+    :root{
+      --text:#0b1220;
+      --muted:rgba(11,18,32,.70);
+
+      --blue:#1e90ff;
+      --orange:#ff8400;
+      --gold:#d4af37;
+      --red:#ff2d55;
+
+      --shadow:0 16px 40px rgba(0,0,0,.12);
+      --r:26px;
+      --stroke:rgba(15,23,42,.12);
+    }
+
+    *{box-sizing:border-box}
+    a{text-decoration:none;color:inherit}
+
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+
+      background:
+        radial-gradient(900px 600px at 12% 10%, rgba(30,144,255,.20), transparent 60%),
+        radial-gradient(900px 600px at 88% 10%, rgba(255,132,0,.18), transparent 60%),
+        radial-gradient(900px 600px at 50% 100%, rgba(212,175,55,.10), transparent 65%),
+        linear-gradient(180deg, #ffffff 0%, #f5f8ff 45%, #ffffff 100%);
+    }
+
+    .wrap{max-width:1180px;margin:auto;padding:18px 14px 130px}
+
+    /* HEADER */
+    header{
+      position:sticky;
+      top:10px;
+      z-index:9999;
+      background:rgba(255,255,255,.92);
+      border-radius:var(--r);
+      border:2px solid rgba(30,144,255,.14);
+      box-shadow:var(--shadow);
+      padding:12px 14px;
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  min-width:0;
+}
+
+.brand img{
+  height:62px;          /* ✅ PC: grand */
+  width:auto;
+  max-width:260px;      /* ✅ pour éviter débordement */
+  object-fit:contain;
+}
+
+.brand > div{min-width:0}
+
+.brand strong{
+  display:block;
+  font-size:15px;
+  font-weight:1200;
+  line-height:1.1;
+}
+
+.brand small{
+  display:block;
+  font-size:12px;
+  color:var(--muted);
+  font-weight:900;
+}
+
+/* ✅ MOBILE */
+@media(max-width:520px){
+  header{
+    padding:12px;
+    gap:10px;
+  }
+
+  .brand{
+    width:100%;
+    justify-content:center;   /* ✅ centre logo */
+  }
+
+  .brand img{
+    height:42px;              /* ✅ mobile plus petit */
+    max-width:160px;
+  }
+
+  .brand > div{
+    display:none;             /* ✅ cache le texte sur mobile */
+  }
+
+  nav{
+    width:100%;
+    justify-content:center;
+  }
+
+  .btn3d,.btnRainbow{
+    padding:10px 12px;
+    font-size:12px;
+  }
+}
+@media(max-width:520px){
+  .brand img{
+    height:44px;
+    max-width:130px;
+  }
+}
+    .brand strong{
+      display:block;
+      font-size:15px;
+      font-weight:1200;
+      line-height:1.1;
+    }
+    .brand small{
+      display:block;
+      font-size:12px;
+      color:var(--muted);
+      font-weight:900;
+    }
+
+    nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+
+    /* Boutons */
+    .btn3d{
+      padding:12px 14px;
+      border-radius:999px;
+      font-weight:1200;
+      background:#fff;
+      border:2px solid rgba(15,23,42,.12);
+      box-shadow:0 18px 35px rgba(0,0,0,.10);
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+    .btn3d:hover{transform:translateY(-2px) scale(1.02)}
+    .btn3d:active{transform:scale(.99)}
+    .btn3d.blue{border-color:rgba(30,144,255,.20)}
+    .btn3d.gold{border-color:rgba(212,175,55,.28)}
+    .btn3d.red{border-color:rgba(255,45,85,.22)}
+
+    /* Bouton Rainbow */
+    .btnRainbow{
+      padding:12px 14px;
+      border-radius:999px;
+      font-weight:1300;
+      color:#fff;
+      background:linear-gradient(90deg,#1e90ff,#ff2d55,#ff8400,#00d084,#1e90ff);
+      background-size:300% 100%;
+      border:2px solid rgba(255,255,255,.55);
+      box-shadow:0 20px 40px rgba(0,0,0,.12);
+      animation: rainbowMove 6s linear infinite;
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+    .btnRainbow:hover{transform:translateY(-2px) scale(1.05)}
+    .btnRainbow:active{transform:scale(.98)}
+
+    @keyframes rainbowMove{
+      0%{background-position:0% 50%}
+      100%{background-position:100% 50%}
+    }
+
+    /* HERO */
+    .hero{
+      margin-top:14px;
+      background:rgba(255,255,255,.94);
+      border-radius:var(--r);
+      border:2px solid rgba(30,144,255,.14);
+      box-shadow:var(--shadow);
+      padding:20px;
+      overflow:hidden;
+      position:relative;
+    }
+    .hero:before{
+      content:"";
+      position:absolute;inset:-2px;
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(30,144,255,.22), transparent 60%),
+        radial-gradient(900px 500px at 85% 10%, rgba(255,132,0,.20), transparent 62%);
+      filter: blur(16px);
+      opacity:.7;
+      z-index:0;
+    }
+    .heroInner{position:relative;z-index:1}
+
+    .logoGiant{
+      display:flex;
+      justify-content:center;
+      margin:10px 0 12px;
+    }
+    .logoGiant img{
+      width:min(520px, 92vw);
+      height:auto;
+      display:block;
+    }
+
+    h1{
+      margin:0;
+      text-align:center;
+      font-size:28px;
+      font-weight:1300;
+      letter-spacing:.2px;
+      line-height:1.2;
+    }
+    .lead{
+      margin:10px auto 0;
+      max-width:980px;
+      text-align:center;
+      color:var(--muted);
+      font-weight:900;
+      line-height:1.8;
+    }
+
+    .heroBtns{
+      margin-top:12px;
+      display:flex;gap:10px;flex-wrap:wrap;
+      justify-content:center;
+    }
+
+    /* Slider */
+    .slider{
+      margin-top:14px;
+      border-radius:var(--r);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      border:2px solid rgba(15,23,42,.08);
+      background:#fff;
+    }
+    .slide{display:none;padding:14px}
+    .slide.active{display:block}
+
+    .imgBox{
+      border-radius:22px;
+      overflow:hidden;
+      background:#000;
+      border:2px solid rgba(255,255,255,.22);
+      box-shadow:0 20px 60px rgba(0,0,0,.22);
+    }
+    .imgBox img{
+      width:100%;
+      height:auto;
+      display:block;
+      object-fit:contain;
+      background:#000;
+      cursor:zoom-in;
+    }
+
+    .sliderBar{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:center;
+      padding:0 14px 14px;
+    }
+
+    /* Section */
+    .section{
+      margin-top:14px;
+      background:rgba(255,255,255,.96);
+      border-radius:var(--r);
+      border:2px solid rgba(15,23,42,.08);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .section h2{margin:0 0 8px;font-weight:1300}
+    .section p{margin:0;color:var(--muted);font-weight:900;line-height:1.7}
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+      gap:12px;
+      margin-top:14px;
+    }
+    .card{
+      border-radius:24px;
+      padding:16px;
+      border:2px solid rgba(15,23,42,.08);
+      background:#fff;
+      box-shadow:0 18px 45px rgba(0,0,0,.10);
+    }
+    .badge{
+      display:inline-flex;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:1300;
+      border:2px solid rgba(15,23,42,.12);
+    }
+    .badge.gold{border-color:rgba(212,175,55,.35)}
+    .badge.blue{border-color:rgba(30,144,255,.30)}
+    .badge.red{border-color:rgba(255,45,85,.28)}
+
+    .card h3{margin:10px 0 6px;font-weight:1300}
+    ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-weight:900;line-height:1.7}
+    li{margin:6px 0}
+
+    .infoBox{
+      margin-top:12px;
+      border-radius:18px;
+      padding:12px;
+      border:2px solid rgba(15,23,42,.08);
+      background:linear-gradient(180deg,#ffffff,#f7fbff);
+    }
+
+    .ctaRow{
+      margin-top:14px;
+      display:flex;gap:10px;flex-wrap:wrap;
+      justify-content:flex-start;
+    }
+
+    /* MODAL ZOOM */
+    .modal{
+      position:fixed;inset:0;
+      background:rgba(0,0,0,.86);
+      display:none;
+      z-index:99999;
+      padding:10px;
+    }
+    .modal.active{display:flex;align-items:center;justify-content:center}
+    .modalInner{
+      width:100%;
+      max-width:1180px;
+      max-height:94vh;
+      border-radius:22px;
+      overflow:hidden;
+      background:#000;
+      border:2px solid rgba(255,255,255,.14);
+      position:relative;
+    }
+    .modalTop{
+      position:absolute;left:10px;right:10px;top:10px;
+      display:flex;gap:10px;justify-content:space-between;
+      z-index:5;
+    }
+    .chip{
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:1300;
+      background:#fff;
+      border:2px solid rgba(30,144,255,.22);
+      cursor:pointer;
+      user-select:none;
+    }
+    .chip.dark{background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.20)}
+    .modalInner img{
+      width:100%;
+      height:94vh;
+      object-fit:contain;
+      display:block;
+      cursor:zoom-out;
+    }
+
+    footer{
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:1100;
+    }
+
+    /* WhatsApp flottant */
+    .float-wa{
+      position:fixed;
+      right:16px;
+      bottom:16px;
+      z-index:99999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:14px 16px;
+      border-radius:999px;
+      font-weight:1300;
+      color:#fff;
+      background:linear-gradient(135deg,#16a34a,#22c55e);
+      border:2px solid rgba(255,255,255,.30);
+      box-shadow:0 18px 40px rgba(0,0,0,.18), 0 0 30px rgba(34,197,94,.28);
+      transition:.15s ease;
+    }
+    .float-wa:hover{transform:translateY(-2px) scale(1.02)}
+    .float-wa:active{transform:scale(.99)}
+    .float-wa .waDot{
+      width:10px;height:10px;border-radius:50%;
+      background:#fff;box-shadow:0 0 16px rgba(255,255,255,.6);
+    }
+
+    /* Bouton Retour flottant */
+    .float-back{
+      position:fixed;
+      left:16px;
+      bottom:16px;
+      z-index:99999;
+      padding:12px 14px;
+      border-radius:999px;
+      font-weight:1300;
+      color:#0b1220;
+      background:rgba(255,255,255,.92);
+      border:2px solid rgba(30,144,255,.22);
+      box-shadow:0 18px 40px rgba(0,0,0,.12);
+      transition:.15s ease;
+    }
+    .float-back:hover{transform:translateY(-2px) scale(1.02)}
+    .float-back:active{transform:scale(.99)}
+
+    @media(max-width:520px){
+      .float-wa{left:12px;right:12px;bottom:12px}
+      .float-back{left:12px;bottom:72px}
+    }
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+      <img src="images/logomadawork.png" alt="Madawork">
+      <div>
+        <strong>Formations 100% en ligne</strong>
+        <small>Freelancing • Web • Centre Offshore</small>
+      </div>
+    </div>
+
+    <nav>
+      <a class="btn3d blue" href="index.html">Accueil</a>
+      <a class="btn3d gold" href="renseignementformation.html">Programme Freelancing/Télétravail</a>
+      <a class="btn3d red" href="inscription.html">Inscription Formation Freelancing</a>
+
+      <!-- ✅ Facebook bouton multicolore -->
+      <a class="btnRainbow" href="https://web.facebook.com/MetierduwebMada/about" target="_blank" rel="noopener">
+        Facebook
+      </a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="heroInner">
+      <div class="logoGiant">
+        <img src="images/logogrand.png" alt="Logo géant Madawork">
+      </div>
+
+      <h1>Formations Madawork — Lancez votre avenir</h1>
+      <p class="lead">
+        Formations puissantes et professionnelles : Télétravail & Freelancing, Entrepreneur du Web,
+        et Création de Centre Offshore à Madagascar.
+      </p>
+
+      <div class="heroBtns">
+        <a class="btn3d gold" href="#branche1">Branche 1</a>
+        <a class="btn3d blue" href="#branche2">Branche 2</a>
+        <a class="btn3d red" href="#branche3">Branche 3</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDER -->
+  <section class="slider" id="slider">
+    <div class="slide active"><div class="imgBox"><img src="images/slide1.png?v=2" alt="Slide 1" data-zoom="images/slide1.png?v=2"></div></div>
+    <div class="slide"><div class="imgBox"><img src="images/slide2.png?v=2" alt="Slide 2" data-zoom="images/slide2.png?v=2"></div></div>
+    <div class="slide"><div class="imgBox"><img src="images/slide3.png?v=2" alt="Slide 3" data-zoom="images/slide3.png?v=2"></div></div>
+    <div class="slide"><div class="imgBox"><img src="images/slide4.png?v=2" alt="Slide 4" data-zoom="images/slide4.png?v=2"></div></div>
+    <div class="slide"><div class="imgBox"><img src="images/slide5.png?v=2" alt="Slide 5" data-zoom="images/slide5.png?v=2"></div></div>
+
+    <div class="sliderBar">
+      <button class="btn3d" id="prevBtn" type="button">⬅️ Précédent</button>
+      <button class="btn3d gold" id="zoomBtn" type="button">🔍 Zoom</button>
+      <button class="btn3d" id="nextBtn" type="button">Suivant ➡️</button>
+    </div>
+  </section>
+
+  <!-- BRANCHES -->
+  <section class="section">
+    <h2>Nos 3 branches de formation</h2>
+    <p>Choisissez votre parcours : employabilité télétravail, entrepreneuriat web, ou création d’un centre offshore.</p>
+
+    <div class="grid">
+
+      <!-- BRANCHE 1 -->
+      <article class="card" id="branche1">
+        <span class="badge gold">Branche 1</span>
+        <h3>Formation en ligne — Freelancing & Télétravail</h3>
+
+        <p class="lead" style="text-align:left;margin:6px 0 0;">
+          Formation en groupe (Live Zoom) pour maîtriser les services freelances, vendre, livrer et facturer.
+        </p>
+
+        <div class="infoBox">
+          <p class="lead" style="text-align:left;margin:0;">
+            <strong>📅 Date de rentrée :</strong> 16 février<br>
+            <strong>⏰ Horaire :</strong> 19h à 20h<br>
+            <strong>📌 Jours :</strong> Lundi • Mardi • Vendredi<br><br>
+            <strong>💰 Tarif :</strong> 160 000 Ar (1 mois)<br>
+            <strong>✅ Paiement :</strong> payable en <strong>2 à 3 fois</strong> jusqu’à la rentrée
+          </p>
+        </div>
+
+        <div class="infoBox" style="border-color:rgba(255,45,85,.20);">
+          <p class="lead" style="text-align:left;margin:0;">
+            <strong>🎁 Code promo :</strong> <span style="color:#ff2d55;font-weight:1200;">madawork.com</span><br>
+            ✅ Réduction : <strong>-20 000 Ar</strong><br>
+            ⏳ Valable jusqu’au <strong>19 janvier</strong>
+          </p>
+        </div>
+
+        <h4 style="margin:12px 0 6px;font-weight:1200;">🎯 Au programme</h4>
+        <ul>
+          <li>Télésecrétariat</li>
+          <li>Assistanat polyvalent / assistanat virtuel</li>
+          <li>Back-office</li>
+          <li>Community Management</li>
+          <li>Téléprospection / Télémarketing</li>
+          <li>Téléopération (option)</li>
+          <li>Mailing (suivi & veille commerciale)</li>
+        </ul>
+
+        <div class="ctaRow">
+          <a class="btn3d gold" href="renseignementformation.html">Programme complet</a>
+          <a class="btn3d blue" href="renseignement.html">Infos</a>
+          <a class="btn3d red" href="inscription.html">Inscription Branche 1</a>
+        </div>
+      </article>
+
+      <!-- BRANCHE 2 -->
+      <article class="card" id="branche2">
+        <span class="badge blue">Branche 2</span>
+        <h3>Devenir Entrepreneur du Web</h3>
+
+        <div class="infoBox">
+          <p class="lead" style="text-align:left;margin:0;">
+            <strong>Format :</strong> en groupe + individuel selon profil<br><br>
+            <strong>Tarifs :</strong><br>
+            ✅ 500 000 Ar — 1 participant<br>
+            ✅ 600 000 Ar — 2 participants<br>
+            ✅ 1 000 000 Ar — 3 ou 4 participants
+          </p>
+        </div>
+
+        <ul>
+          <li>Créer son activité en ligne</li>
+          <li>Offres / visibilité / positionnement</li>
+          <li>Stratégie de vente & développement</li>
+        </ul>
+
+        <div class="ctaRow">
+          <a class="btn3d blue" href="branche2.html">Détails Branche 2</a>
+          <a class="btn3d red" href="inscriptionentrepreneur.html">Inscription Branche 2</a>
+        </div>
+      </article>
+
+      <!-- BRANCHE 3 -->
+      <article class="card" id="branche3">
+        <span class="badge red">Branche 3</span>
+        <h3>Créer son Centre Offshore à Madagascar</h3>
+
+        <div class="infoBox">
+          <p class="lead" style="text-align:left;margin:0;">
+            <strong>Durée :</strong> 1 mois<br>
+            <strong>Créneaux :</strong> au choix<br><br>
+            <strong>Tarifs :</strong><br>
+            ✅ 2 000 000 Ar — 1 à 3 participants<br>
+            ✅ 3 000 000 Ar — jusqu’à 7 participants
+          </p>
+        </div>
+
+        <ul>
+          <li>Recrutement & formation équipes</li>
+          <li>Scripts / QA / supervision</li>
+          <li>Reporting KPI & lancement</li>
+        </ul>
+
+        <div class="ctaRow">
+          <a class="btn3d gold" href="branche3.html">Détails Branche 3</a>
+          <a class="btn3d red" href="inscriptionoffshore.html">Inscription Offshore</a>
+          <a class="btn3d blue" href="commandeoffshore.html">Devis / Confier un service</a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>© MADAWORK.COM — Formations</footer>
+</div>
+
+<!-- MODAL ZOOM -->
+<div class="modal" id="zoomModal" aria-hidden="true">
+  <div class="modalInner">
+    <div class="modalTop">
+      <div class="chip" onclick="closeZoom()">⬅ Retour</div>
+      <div class="chip dark" onclick="closeZoom()">✖ Fermer</div>
+    </div>
+    <img id="zoomImg" src="" alt="Zoom image">
+  </div>
+</div>
+
+<!-- Bouton flottant WhatsApp -->
+<a class="float-wa"
+   href="https://wa.me/261346697478?text=Bonjour%20Madawork%2C%20je%20souhaite%20des%20informations%20sur%20les%20formations."
+   target="_blank" rel="noopener">
+  <div class="waDot"></div>
+  WhatsApp
+</a>
+
+<!-- Bouton retour flottant -->
+<a class="float-back" href="index.html">⬅ Retour</a>
+
+<!-- SCRIPT SLIDER -->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const slides = Array.from(document.querySelectorAll("#slider .slide"));
+  const nextBtn = document.getElementById("nextBtn");
+  const prevBtn = document.getElementById("prevBtn");
+  const zoomBtn = document.getElementById("zoomBtn");
+
+  const modal = document.getElementById("zoomModal");
+  const zoomImg = document.getElementById("zoomImg");
+
+  let idx = 0;
+  let timer = null;
+  let zoomOpen = false;
+
+  function show(i){
+    idx = (i + slides.length) % slides.length;
+    slides.forEach((s,k)=> s.classList.toggle("active", k===idx));
+  }
+
+  function next(){ if(!zoomOpen) show(idx+1); }
+  function prev(){ if(!zoomOpen) show(idx-1); }
+
+  function start(){
+    stop();
+    timer = setInterval(next, 7000);
+  }
+  function stop(){
+    if(timer) clearInterval(timer);
+    timer = null;
+  }
+
+  function openZoom(){
+    zoomOpen = true;
+    stop();
+    const img = slides[idx].querySelector("img");
+    zoomImg.src = img.getAttribute("data-zoom") || img.src;
+    modal.classList.add("active");
+    modal.setAttribute("aria-hidden","false");
+  }
+
+  function closeZoom(){
+    zoomOpen = false;
+    modal.classList.remove("active");
+    modal.setAttribute("aria-hidden","true");
+    zoomImg.src = "";
+    start();
+  }
+
+  window.closeZoom = closeZoom;
+
+  nextBtn.addEventListener("click", next);
+  prevBtn.addEventListener("click", prev);
+  zoomBtn.addEventListener("click", openZoom);
+
+  slides.forEach(sl=>{
+    const im = sl.querySelector("img");
+    if(im) im.addEventListener("click", openZoom);
+  });
+
+  modal.addEventListener("click",(e)=>{
+    if(e.target === modal) closeZoom();
+  });
+
+  show(0);
+  start();
+});
+</script>
+
+</body>
+</html>

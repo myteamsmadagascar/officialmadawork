@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chercher un profil — Madawork</title>
+  <style>
+    :root{--text:#0b1220;--muted:#5b667a;--shadow:0 10px 26px rgba(17,24,39,.08);--line:rgba(17,24,39,.10)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:#f7f9ff;color:var(--text)}
+    .wrap{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+    header{background:#fff;border-radius:22px;padding:14px;border:2px solid rgba(30,144,255,.18);box-shadow:var(--shadow);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{height:40px}
+    .pill{padding:10px 14px;border-radius:999px;font-weight:900;border:2px solid rgba(255,45,85,.18);background:#fff;text-decoration:none;color:inherit}
+    .card{margin-top:14px;background:#fff;border-radius:22px;padding:16px;border:2px solid rgba(255,45,85,.12);box-shadow:var(--shadow)}
+    h1{margin:0 0 8px;font-size:22px}
+    p{margin:0 0 12px;color:var(--muted);font-weight:650;line-height:1.55}
+    form{display:grid;gap:10px}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    @media(max-width:720px){.row{grid-template-columns:1fr}}
+    label{font-weight:850;font-size:13px}
+    input,select,textarea{width:100%;padding:12px;border-radius:16px;border:2px solid rgba(30,144,255,.16);outline:none;font-weight:650}
+    textarea{min-height:120px;resize:vertical}
+    .btn{padding:12px 14px;border-radius:16px;font-weight:950;background:#0b1220;color:#fff;border:2px solid rgba(11,18,32,.08)}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <img src="images/logomadawork.png" alt="Madawork">
+        <div>
+          <div style="font-weight:950">Chercher un profil / Centre offshore</div>
+          <div style="color:var(--muted);font-weight:650;font-size:12px">Demande envoyée par email</div>
+        </div>
+      </div>
+      <a class="pill" href="formation.html">← Retour</a>
+    </header>
+
+    <div class="card">
+      <h1>Décrivez votre besoin</h1>
+      <p>Nous revenons vers vous avec des profils adaptés et/ou une proposition.</p>
+
+      <form action="https://formsubmit.co/myteamsmadagascar@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="Madawork — Demande client (Chercher profil / Centre offshore)">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="merci.html">
+
+        <div class="row">
+          <div>
+            <label>Nom / Entreprise</label>
+            <input name="Nom_Entreprise" required>
+          </div>
+          <div>
+            <label>Email</label>
+            <input type="email" name="Email" required>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>WhatsApp / Téléphone</label>
+            <input name="Téléphone" required>
+          </div>
+          <div>
+            <label>Site web</label>
+            <input name="Site_web" placeholder="https://... (optionnel)">
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Domaine d’activité</label>
+            <input name="Domaine" required placeholder="Ex : e-commerce, cabinet, BPO...">
+          </div>
+          <div>
+            <label>Type de besoin</label>
+            <select name="Type_de_besoin" required>
+              <option value="">Choisir…</option>
+              <option>Recruter un profil (freelance / CDI / CDD)</option>
+              <option>Mission temporaire</option>
+              <option>Créer un centre offshore / équipe dédiée</option>
+              <option>Externaliser auprès d'un centre offshore </option>
+              <option>Autre</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label>Description de la mission / poste</label>
+          <textarea name="Description" required placeholder="Tâches, outils, horaires, délai attendu, budget si possible…"></textarea>
+        </div>
+
+        <button class="btn" type="submit">Envoyer la demande</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

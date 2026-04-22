@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Renseignements Formation — Madawork</title>
+  <meta name="description" content="Programme complet de la formation en ligne Freelancing & Télétravail : services, livrables, stabilité en freelance, objectifs, inscriptions." />
+  <link rel="icon" href="images/logomadawork.png" />
+  <meta name="theme-color" content="#d4af37" />
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --text:#0b1220;
+      --muted:#5b667a;
+      --blue:#1e90ff;
+      --red:#ff2d55;
+      --gold:#d4af37;
+      --softGold:rgba(212,175,55,.14);
+      --softBlue:rgba(30,144,255,.10);
+      --softRed:rgba(255,45,85,.09);
+      --stroke:rgba(15,23,42,.12);
+      --shadow:0 14px 40px rgba(0,0,0,.10);
+      --r:24px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 10%, var(--softGold), transparent 60%),
+        radial-gradient(900px 600px at 85% 10%, var(--softRed), transparent 60%),
+        radial-gradient(900px 600px at 50% 100%, var(--softBlue), transparent 70%),
+        var(--bg);
+    }
+    a{text-decoration:none;color:inherit}
+    .wrap{max-width:1100px;margin:auto;padding:18px 14px 90px}
+
+    header{
+      background:rgba(255,255,255,.96);
+      border-radius:var(--r);
+      border:2px solid rgba(212,175,55,.35);
+      box-shadow:var(--shadow);
+      padding:14px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      backdrop-filter: blur(10px);
+    }
+    .brand{display:flex;gap:12px;align-items:center}
+    .brand img{height:66px;width:auto;display:block}
+    .brand .t{line-height:1.12}
+    .brand strong{display:block;font-size:15px;font-weight:1100}
+    .brand small{display:block;font-size:12px;color:var(--muted);font-weight:900}
+
+    nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .pill{
+      padding:10px 14px;
+      border-radius:999px;
+      font-weight:1100;
+      background:#fff;
+      border:2px solid rgba(212,175,55,.30);
+      box-shadow:0 10px 18px rgba(17,24,39,.05);
+      transition:.15s ease;
+      white-space:nowrap;
+    }
+    .pill:hover{transform:translateY(-1px)}
+    .pill.blue{border-color:rgba(30,144,255,.32)}
+    .pill.red{border-color:rgba(255,45,85,.35)}
+
+    .hero{
+      margin-top:14px;
+      background:rgba(255,255,255,.96);
+      border-radius:var(--r);
+      border:2px solid rgba(212,175,55,.20);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    h1{margin:0 0 8px;font-size:26px}
+    .lead{margin:8px 0 0;color:var(--muted);font-weight:900;line-height:1.75}
+
+    .cta{
+      margin-top:12px;
+      display:flex;gap:10px;flex-wrap:wrap;
+      align-items:center;
+    }
+    .btn{
+      padding:12px 14px;
+      border-radius:16px;
+      font-weight:1100;
+      border:2px solid rgba(212,175,55,.28);
+      background:#fff;
+      box-shadow:0 10px 22px rgba(17,24,39,.06);
+      transition:.15s ease;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn:active{transform:scale(.99)}
+    .btn.primary{background:#0b1220;color:#fff;border-color:#0b1220}
+    .btn.gold{
+      background:linear-gradient(135deg, rgba(212,175,55,.95), rgba(255,255,255,.86));
+      border:2px solid rgba(212,175,55,.55);
+      color:#0b1220;
+      font-weight:1200;
+      box-shadow:0 12px 28px rgba(212,175,55,.18), 0 0 18px rgba(212,175,55,.10);
+    }
+    .btn.red{border-color:rgba(255,45,85,.35)}
+
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(290px,1fr));
+      gap:12px;
+    }
+    .card{
+      background:#fff;
+      border-radius:22px;
+      border:2px solid rgba(212,175,55,.18);
+      box-shadow:0 10px 22px rgba(17,24,39,.06);
+      padding:14px;
+    }
+    .badge{
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:1100;
+      background:#fff;
+      border:2px solid rgba(15,23,42,.12);
+      margin-bottom:8px;
+    }
+    .badge.gold{border-color:rgba(212,175,55,.50)}
+    .badge.blue{border-color:rgba(30,144,255,.35)}
+    .badge.red{border-color:rgba(255,45,85,.35)}
+
+    h2{margin:0 0 8px;font-size:18px}
+    h3{margin:12px 0 8px;font-size:15px}
+    .muted{color:var(--muted);font-weight:900;line-height:1.75}
+    ul{margin:10px 0 0;padding-left:18px;color:var(--muted);font-weight:900;line-height:1.75}
+    li{margin:6px 0}
+
+    .section{
+      margin-top:14px;
+      background:#fff;
+      border-radius:var(--r);
+      border:2px solid rgba(212,175,55,.18);
+      box-shadow:var(--shadow);
+      padding:16px;
+    }
+    .divider{
+      height:1px;
+      background:rgba(15,23,42,.10);
+      margin:14px 0;
+    }
+    footer{
+      margin-top:18px;
+      text-align:center;
+      color:var(--muted);
+      font-size:12px;
+      font-weight:1100;
+    }
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <img src="images/logomadawork.png" alt="Madawork">
+      <div class="t">
+        <strong>Renseignement Formation</strong>
+        <small>Programme complet — Freelancing & Télétravail</small>
+      </div>
+    </div>
+
+    <nav>
+      <a class="pill blue" href="index.html">Accueil</a>
+      <a class="pill" href="formation.html">Formation</a>
+      <a class="pill red" href="inscription.html">Inscription</a>
+      <a class="pill blue" href="packs.html">Packs</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Formation en ligne — Freelancing & Télétravail</h1>
+    <p class="lead">
+      Le télétravail n’est pas “un job sur internet”. C’est <strong>un vrai métier</strong>, une vraie discipline,
+      et souvent… <strong>une renaissance</strong>.<br><br>
+      Le freelancing, c’est apprendre à travailler comme un professionnel : organiser sa journée, respecter des délais,
+      gérer des clients, produire des résultats… et surtout <strong>devenir utile à distance</strong> en apportant des solutions concrètes.
+      <br><br>
+      Cette formation vous prépare à devenir <strong>opérationnel(le) et rentable</strong> : maîtriser les services,
+      vendre, livrer, facturer, et <strong>stabiliser votre activité freelance</strong> dans la durée.
+    </p>
+
+    <div class="cta">
+      <a class="btn gold" href="formation.html">🎓 Voir la page formation</a>
+      <a class="btn primary" href="inscription.html">✅ Inscription formation</a>
+      <a class="btn red" href="contactinternational.html">✉️ Contact</a>
+    </div>
+  </section>
+
+  <!-- PROGRAMME -->
+  <section class="section" id="programme">
+    <span class="badge gold">Programme de formation</span>
+    <h2>✅ Programme complet</h2>
+    <p class="muted">
+      Vous découvrez les services les plus demandés, vous pratiquez avec méthode, puis vous avancez vers l’autonomie :
+      livrer un service propre, construire une offre et savoir facturer.
+    </p>
+
+    <div class="divider"></div>
+
+    <h3>1) 🔥 Tronc commun : métiers du télétravail (découverte globale)</h3>
+    <p class="muted">Vous découvrez les services les plus demandés, pour ensuite choisir votre spécialisation.</p>
+    <ul>
+      <li>Assistanat virtuel (priorité)</li>
+      <li>Télésecrétariat</li>
+      <li>Back-office</li>
+      <li>Service client / SAV / Standard externalisé / suivi</li>
+      <li>Community Management</li>
+      <li>Téléopération / télémarketing (option)</li>
+      <li>Téléprospection</li>
+      <li>Mailing (suivi & veille commerciale)</li>
+    </ul>
+
+    <div class="divider"></div>
+
+    <h3>✅ Pratique guidée (tout au long de la formation)</h3>
+    <ul>
+      <li>Leçons + exercices</li>
+      <li>Mises en situation</li>
+      <li>Corrections</li>
+      <li>Simulation clients</li>
+      <li>Livrables obligatoires</li>
+    </ul>
+
+    <div class="divider"></div>
+
+    <h3>✅ Module Business : vendre, livrer & facturer</h3>
+    <ul>
+      <li>Vendre vos services (théorie + pratique)</li>
+      <li>Créer vos offres</li>
+      <li>Créer vos brochures commerciales professionnelles</li>
+      <li>Créer vos bons de commande</li>
+      <li>Simuler une facture</li>
+      <li>Livrer 1 service réel (livrable complet)</li>
+    </ul>
+
+    <div class="divider"></div>
+
+    <h3>✅ Module Identité & présence professionnelle</h3>
+    <ul>
+      <li>Créer vos pages professionnelles</li>
+      <li>Définir votre identité visuelle</li>
+      <li>Construire votre image “pro” crédible</li>
+      <li>Créer vos profils sur réseaux et plateformes internationales de freelancing</li>
+    </ul>
+
+  </section>
+
+  <!-- DETAILS PAR SERVICE -->
+  <section class="section" id="services">
+    <span class="badge blue">Détails exacts par service</span>
+    <h2>✅ Ce que vous allez apprendre et livrer</h2>
+    <p class="muted">Chaque service est enseigné avec méthode + pratique + livrables.</p>
+
+    <div class="grid">
+
+      <article class="card">
+        <span class="badge gold">A) Assistanat virtuel</span>
+        <h2>Bras droit à distance</h2>
+        <ul>
+          <li>Organisation des tâches & priorités</li>
+          <li>Gestion agenda / planning</li>
+          <li>Suivi client / suivi dossiers</li>
+          <li>Communication professionnelle</li>
+        </ul>
+        <p class="muted"><strong>Livrables :</strong> planning + tableau suivi + compte rendu + rapports.</p>
+      </article>
+
+      <article class="card">
+        <span class="badge blue">B) Télésecrétariat</span>
+        <h2>Traitement des demandes</h2>
+        <ul>
+          <li>Accueil pro au téléphone / messages</li>
+          <li>Reformulation, transmission, suivi</li>
+          <li>Confirmation, relance</li>
+        </ul>
+        <p class="muted"><strong>Livrables :</strong> scripts + suivi demandes + emails pro.</p>
+      </article>
+
+      <article class="card">
+        <span class="badge gold">C) Back-office</span>
+        <h2>Le cœur du télétravail</h2>
+        <ul>
+          <li>Gestion et classement des fichiers</li>
+          <li>Traitement rapide et propre</li>
+          <li>Contrôle qualité</li>
+          <li>Reporting</li>
+        </ul>
+        <p class="muted"><strong>Livrables :</strong> tableaux de suivi + rapports + procédure.</p>
+      </article>
+
+      <article class="card">
+        <span class="badge red">D) Service client / SAV</span>
+        <h2>Protéger l’image d’une entreprise</h2>
+        <ul>
+          <li>Accueil, écoute, réponse</li>
+          <li>Désamorcer les tensions</li>
+          <li>Gestion des réclamations</li>
+          <li>Suivi dossier jusqu’à résolution</li>
+        </ul>
+        <p class="muted"><strong>Livrables :</strong> scripts SAV + procédures + reporting.</p>
+      </article>
+
+      <article class="card">
+        <span class="badge blue">E) Community Management</span>
+        <h2>Présence qui attire et convertit</h2>
+        <ul>
+          <li>Rédaction de publications professionnelles</li>
+          <li>Réponses messages / commentaires</li>
+          <li>Organisation communication</li>
+        </ul>
+        <p class="muted"><strong>Livrables :</strong> calendrier éditorial + pack contenus + réponses type.</p>
+      </article>
+
+      <article class="card">
+        <span class="badge red">F) Téléopération (option)</span>
+        <h2>Rigueur & puissance commerciale</h2>
+        <ul>
+          <li>Parler clairement et efficacement</li>
+          <li>Tenir un script sans robotiser</li>
+          <li>Gérer objections & persuasion</li>
+        </ul>
+        <p class="muted"><strong>Livrables :</strong> scripts + simulations d’appels corrigées.</p>
+      </article>
+
+      <article class="card">
+        <span class="badge gold">G) Téléprospection</span>
+        <h2>Trouver des clients</h2>
+        <ul>
+          <li>Cibler des prospects</li>
+          <li>Approche efficace (appel + message)</li>
+          <li>Relance avec méthode</li>
+          <li>Obtenir rendez-vous / commande</li>
+        </ul>
+        <p class="muted"><strong>Livrables :</strong> scripts + segmentation + plan de relance.</p>
+      </article>
+
+      <article class="card">
+        <span class="badge blue">H) Mailing</span>
+        <h2>Email qui déclenche une réponse</h2>
+        <ul>
+          <li>Structure email pro (objet + message)</li>
+          <li>Prospection + relances</li>
+          <li>Suivi des opportunités</li>
+        </ul>
+        <p class="muted"><strong>Livrables :</strong> 5 modèles emails + pack messages pro.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- MODULE SPECIAL -->
+  <section class="section" id="stabilite">
+    <span class="badge red">Module spécial</span>
+    <h2>✅ Stabiliser une vie en freelance</h2>
+    <p class="muted">
+      Ce module fait la différence entre : <strong>“j’ai fait une mission puis plus rien”</strong>
+      et <strong>“je vis du freelance durablement”</strong>.
+    </p>
+
+    <div class="divider"></div>
+
+    <h3>1) Stabiliser son activité</h3>
+    <ul>
+      <li>Créer une routine pro et un planning fixe</li>
+      <li>Définir ses priorités : prospection / livraison / suivi</li>
+      <li>Éviter la dispersion et les faux métiers</li>
+    </ul>
+
+    <div class="divider"></div>
+
+    <h3>2) Gérer financièrement les périodes creuses</h3>
+    <ul>
+      <li>Calculer votre revenu minimum</li>
+      <li>Mettre en place un fonds de sécurité (protection coupure mission)</li>
+      <li>Séparer argent personnel & argent activité</li>
+      <li>Gérer les charges : internet, matériel, déplacements éventuels</li>
+      <li>Fixer vos tarifs en prévoyant les périodes sans missions</li>
+    </ul>
+
+    <div class="divider"></div>
+
+    <h3>3) Stratégie anti-coupure</h3>
+    <ul>
+      <li>Avoir 2 services minimum</li>
+      <li>Prospecter même quand vous travaillez</li>
+      <li>Créer une base clients + relance mensuelle</li>
+      <li>Sécuriser des missions récurrentes</li>
+    </ul>
+
+    <p class="muted"><strong>Résultat :</strong> une carrière freelance stable, structurée et durable.</p>
+  </section>
+
+  <!-- OBJECTIF FINAL + CONCLUSION -->
+  <section class="section" id="objectif">
+    <span class="badge gold">Objectif final</span>
+    <h2>🎯 Démarrer — Se développer — Grandir</h2>
+    <ul>
+      <li>✅ une activité lancée</li>
+      <li>✅ 1 à 2 services prêts à vendre</li>
+      <li>✅ un profil professionnel visible à l’international</li>
+      <li>✅ une méthode pour garder des revenus même entre les missions</li>
+    </ul>
+
+    <div class="divider"></div>
+
+    <span class="badge blue">Conclusion</span>
+    <p class="muted">
+      Le freelancing, c’est plus que du travail. C’est une évolution personnelle.<br><br>
+      Vous ne serez plus un candidat. Vous serez <strong>un prestataire</strong>, une solution, un professionnel.
+    </p>
+
+    <div class="cta">
+      <a class="btn gold" href="formation.html">🎓 Revenir à la page formation</a>
+      <a class="btn primary" href="inscription.html">✅ S’inscrire maintenant</a>
+    </div>
+  </section>
+
+  <footer>
+    © MADAWORK.COM — Renseignement formation (Freelancing & Télétravail)
+  </footer>
+
+</div>
+</body>
+</html>

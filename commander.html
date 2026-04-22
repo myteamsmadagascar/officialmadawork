@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Madawork — Commander un service</title>
+  <meta name="description" content="Commande de services Madawork : gestion, visuels, sites, vidéos." />
+
+  <style>
+    :root{
+      --bg:#ffffff; --text:#0b1220; --muted:#5b667a; --line:rgba(17,24,39,.10);
+      --shadow:0 12px 26px rgba(17,24,39,.08);
+      --blue:#1e90ff; --red:#ff2d55;
+      --softBlue:rgba(30,144,255,.12); --softRed:rgba(255,45,85,.10);
+      --r:22px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% 10%, var(--softBlue), transparent 60%),
+        radial-gradient(900px 600px at 85% 10%, var(--softRed), transparent 60%),
+        var(--bg);
+      min-height:100vh;
+    }
+    a{color:inherit;text-decoration:none}
+    .wrap{max-width:980px;margin:0 auto;padding:18px 14px 80px}
+
+    /* header */
+    .top{
+      border:2px solid rgba(30,144,255,.32);
+      border-radius:24px;
+      background:rgba(255,255,255,.90);
+      box-shadow:var(--shadow);
+      padding:14px;
+      backdrop-filter:blur(10px);
+    }
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .brand{display:flex;align-items:center;gap:12px;min-width:220px}
+    .logo{height:44px;width:auto;display:block;object-fit:contain}
+    .tag{font-size:13px;color:var(--muted);font-weight:800;line-height:1.2;max-width:340px}
+    .menu{display:flex;gap:10px;flex-wrap:wrap}
+    .pill{
+      padding:10px 14px;border-radius:999px;font-weight:950;background:#fff;
+      border:2px solid rgba(255,45,85,.22); transition:.15s ease;
+    }
+    .pill.blue{border-color:rgba(30,144,255,.32)}
+    .pill:hover{box-shadow:0 8px 20px rgba(17,24,39,.06); transform:translateY(-1px)}
+
+    /* content */
+    .card{
+      margin-top:14px;
+      background:#fff;border-radius:24px;box-shadow:var(--shadow);
+      border:2px solid rgba(30,144,255,.14);
+      overflow:hidden;
+    }
+    .head{
+      padding:18px 16px;
+      border-bottom:1px solid var(--line);
+      background:linear-gradient(90deg, rgba(30,144,255,.08), rgba(255,45,85,.06));
+    }
+    h1{margin:0;font-size:24px;line-height:1.2}
+    .sub{margin:8px 0 0;color:var(--muted);font-weight:650;line-height:1.55}
+    .slogan{margin-top:10px;font-weight:950;color:var(--red)}
+    form{padding:16px}
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    @media(max-width:760px){.grid{grid-template-columns:1fr}}
+    label{display:block;font-size:12px;font-weight:950;margin:10px 0 6px}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:2px solid rgba(17,24,39,.10);
+      outline:none;
+      font-size:14px;
+      background:#fff;
+    }
+    textarea{min-height:120px;resize:vertical}
+    input:focus,select:focus,textarea:focus{
+      border-color:rgba(30,144,255,.45);
+      box-shadow:0 0 0 4px rgba(30,144,255,.12);
+    }
+
+    .priceBox{
+      margin-top:14px;
+      padding:14px;
+      border-radius:18px;
+      border:2px dashed rgba(255,45,85,.25);
+      background:rgba(255,45,85,.06);
+      color:var(--muted);
+      font-weight:700;
+      line-height:1.6;
+    }
+    .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+    button{
+      border:none; cursor:pointer;
+      padding:12px 14px;border-radius:16px;font-weight:950;
+      box-shadow:0 10px 22px rgba(17,24,39,.06);
+    }
+    .btnPrimary{background:#0b1220;color:#fff}
+    .btnGhost{background:#fff;border:2px solid rgba(30,144,255,.22)}
+    .footer{margin-top:18px;text-align:center;color:var(--muted);font-size:12px;font-weight:800}
+    .small{font-size:12px;color:var(--muted);font-weight:700}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <header class="top">
+      <div class="bar">
+        <div class="brand">
+          <img src="images/logomadawork.png" alt="Madawork" class="logo">
+          <div class="tag">
+            Demande de service — Madawork<br>
+            <span style="color:#ff2d55;font-weight:950">Le réseau du télétravail à Madagascar.</span>
+          </div>
+        </div>
+
+        <nav class="menu">
+          <a class="pill blue" href="index.html">Accueil</a>
+          <a class="pill blue" href="formation.html">Formation</a>
+          <a class="pill" href="services.html">Services</a>
+          <a class="pill" href="packs.html">Packs</a>
+          <a class="pill" href="gestion.html">Gestion</a>
+          <a class="pill blue" href="https://portail.madawork.com" target="_blank" rel="noopener">Portail</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="head">
+        <h1>Commander un service</h1>
+        <p class="sub">
+          Remplissez ce formulaire : nous vous recontactons rapidement par email.
+          Livraison possible par email (sans WhatsApp obligatoire).
+        </p>
+        
+      </div>
+
+      <!-- ✅ FORM SUBMIT -->
+      <form action="https://formsubmit.co/myteamsmadagascar@gmail.com" method="POST">
+
+        <!-- obligatoire : désactive captcha -->
+        <input type="hidden" name="_captcha" value="false">
+        <!-- destination après envoi -->
+        <input type="hidden" name="_next" value="merci.html">
+        <!-- sujet -->
+        <input type="hidden" name="_subject" value="Nouvelle commande — Madawork">
+
+        <div class="grid">
+          <div>
+            <label>Nom & prénom</label>
+            <input name="Nom" required placeholder="Ex: Rakoto Jean">
+
+            <label>Email</label>
+            <input type="email" name="Email" required placeholder="Ex: rakoto@gmail.com">
+
+            <label>WhatsApp (optionnel)</label>
+            <input name="WhatsApp" placeholder="Ex: +261 34 XX XXX XX">
+          </div>
+
+          <div>
+            <label>Type de demande</label>
+            <select name="Type de demande" required>
+              <option value="">Choisir…</option>
+              <option>Commander un service</option>
+              <option>Créer un site vitrine</option>
+              <option>Commander des visuels / photos</option>
+              <option>Commander un site de gestion</option>
+              <option>Commander une vidéo / montage</option>
+              <option>Autre</option>
+            </select>
+
+            <label>Service souhaité</label>
+            <select name="Service souhaité" required>
+              <option value="">Choisir…</option>
+
+              <option>📌 Gestion : Pointage salarié — 10000 Ar / mois</option>
+              <option>📌 Gestion : Caisse (recettes/dépenses) — 10000 Ar / mois</option>
+              <option>📌 Gestion : Pointage + Caisse — 20000 Ar / mois</option>
+
+              <option>🎨 Visuel pro (unité) — 5000 Ar</option>
+              <option>🎨 Pack 5 visuels — 10000 Ar</option>
+              <option>🎨 Pack 10 visuels — 15000 Ar</option>
+              <option>🎨 Pack 20 visuels — 20000 Ar</option>
+              <option>🎨 Affiche sur mesure — 20000 Ar</option>
+
+              <option>🌐 Site vitrine — à partir de 130000 Ar / an</option>
+
+              <option>🎞️ Vidéo montée — à partir de 20000 Ar</option>
+              <option>🎬 Vidéo tournée — à partir de 100000 Ar</option>
+
+              <option>📣 Page Facebook + contenu + boost — à partir de 25000 Ar</option>
+            </select>
+
+            <label>Délai souhaité</label>
+            <select name="Délai souhaité" required>
+              <option value="">Choisir…</option>
+              <option>Urgent (moins de 2h si possible)</option>
+              <option>Dans la journée</option>
+              <option>48h</option>
+              <option>Cette semaine</option>
+              <option>Pas urgent</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Détails de la commande</label>
+        <textarea name="Détails" required
+          placeholder="Décrivez exactement votre besoin : style, couleurs, objectifs, texte à mettre, format (FB/Story/A4), exemples si vous avez..."></textarea>
+
+        <div class="grid">
+          <div>
+            <label>Montant payé (si déjà payé)</label>
+            <input name="Montant payé" placeholder="Ex: 10000 Ar">
+          </div>
+          <div>
+            <label>Référence paiement</label>
+            <input name="Référence paiement" placeholder="Ex: Transaction #XXXXX">
+          </div>
+        </div>
+
+        <div class="grid">
+          <div>
+            <label>Mode de paiement</label>
+            <select name="Mode de paiement">
+              <option value="">Choisir…</option>
+              <option>Virement bancaire</option>
+              <option>Money mobile</option>
+              <option>Autre</option>
+            </select>
+          </div>
+          <div>
+            <label>Money mobile choisi (si applicable)</label>
+            <select name="Numéro Money mobile">
+              <option value="">Choisir…</option>
+              <option>Mvola — 034 66 974 78 (Naomi Nisi / Finiavana)</option>
+              <option>Orange Money — 032 60 964 49 (Naomi Nisi / Finiavana)</option>
+              <option>Airtel Money — 033 29 430 07 (Naomi Nisi / Finiavana)</option>
+            </select>
+          </div>
+        </div>
+
+        <label>
+          <input type="checkbox" required style="width:auto;transform:scale(1.1);margin-right:8px">
+          J’accepte les conditions générales d’utilisation.
+        </label>
+
+        <div class="priceBox">
+          ✅ Livraison possible par email.<br>
+          ⏱️ Visuels express : livraison sous 2h après commande validée (si urgent).<br>
+          📌 Site de gestion : bouton de votre entreprise sur madawork .
+        </div>
+
+        <div class="btns">
+          <button type="submit" class="btnPrimary">Envoyer ma commande</button>
+          <a class="btnGhost" href="index.html" style="padding:12px 14px;border-radius:16px;font-weight:950;display:inline-flex;align-items:center;">
+            Retour accueil
+          </a>
+        </div>
+
+        <p class="small" style="margin-top:12px;">
+          📩 Après envoi, vous serez redirigé(e) vers la page Merci.
+        </p>
+
+      </form>
+    </section>
+
+    <div class="footer">© Madawork — Madagascar</div>
+  </div>
+</body>
+</html>
